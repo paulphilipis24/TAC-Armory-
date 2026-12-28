@@ -1,8 +1,354 @@
 <!DOCTYPE html>
-<html>
-<head><title>Tac Armory</title>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weapon Stat & Attachment Comparator</title>
+  <style>
+    :root {
+      --bg: #0f1115;
+      --panel: #171a21;
+      --panel-alt: #1f242e;
+      --border: #2c3340;
+      --text: #e6e9ef;
+      --muted: #9aa4b2;
+      --accent: #3b82f6;
+      --pos: #22c55e;
+      --neg: #ef4444;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; padding: 20px; background: var(--bg); color: var(--text); }
+    h1, h2, h3 { margin: 0 0 12px 0; font-weight: 600; }
+    h1 { font-size: 1.4rem; }
+    h2 { font-size: 1.05rem; color: var(--text); }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; flex-wrap: wrap; gap: 10px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .row { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+    label { font-size: 0.85rem; color: var(--muted); }
+    select, input[type="text"], input[type="number"] {
+      background: var(--panel-alt); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 6px 8px; font-size: 0.9rem;
+    }
+    button {
+      background: var(--accent); color: #fff; border: none; border-radius: 6px;
+      padding: 6px 12px; font-size: 0.85rem; cursor: pointer;
+    }
+    button.secondary { background: var(--panel-alt); border: 1px solid var(--border); color: var(--text); }
+    button:hover { opacity: 0.92; }
+    .stat-list { margin-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+    .stat-item { background: var(--panel-alt); padding: 8px 10px; border-radius: 6px; }
+    .stat-top { display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 5px; }
+    .bar-bg { height: 8px; background: #0c0e12; border-radius: 4px; position: relative; overflow: hidden; }
+    .bar-base { height: 100%; background: #64748b; position: absolute; left: 0; top: 0; }
+    .bar-final-pos { height: 100%; background: var(--pos); position: absolute; left: 0; top: 0; opacity: 0.85; }
+    .bar-final-neg { height: 100%; background: var(--neg); position: absolute; left: 0; top: 0; opacity: 0.85; }
+    .delta-pos { color: var(--pos); font-weight: 600; }
+    .delta-neg { color: var(--neg); font-weight: 600; }
+    .delta-zero { color: var(--muted); }
+    .att-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .att-slot { display: flex; flex-direction: column; gap: 4px; }
+    .summary-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
+    .summary-table th, .summary-table td {
+      padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left;
+    }
+    .summary-table th { color: var(--muted); font-weight: 500; }
+    .inputs-section { margin-top: 16px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 900px) { .inputs-section { grid-template-columns: 1fr; } }
+    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+    .form-grid input { width: 100%; }
+    .badge { font-size: 0.75rem; padding: 2px 6px; border-radius: 4px; background: var(--panel-alt); color: var(--muted); }
+  </style>
 </head>
 <body>
-<h1>Tac Armory Loading...</h1>
+  <div class="container">
+    <div class="header">
+      <h1>Weapon Stat & Attachment Comparator</h1>
+      <span class="badge">Interactive Mockup • Supports Custom Inputs</span>
+    </div>
+
+    <!-- Side-by-side Loadout Builders -->
+    <div class="grid">
+      <div class="card" id="panel-a">
+        <h2>Weapon A</h2>
+        <div class="row">
+          <label for="select-a">Base Weapon:</label>
+          <select id="select-a"></select>
+        </div>
+        <h3>Attachments</h3>
+        <div class="att-grid" id="attachments-a"></div>
+        <div class="stat-list" id="stats-a"></div>
+      </div>
+
+      <div class="card" id="panel-b">
+        <h2>Weapon B</h2>
+        <div class="row">
+          <label for="select-b">Base Weapon:</label>
+          <select id="select-b"></select>
+        </div>
+        <h3>Attachments</h3>
+        <div class="att-grid" id="attachments-b"></div>
+        <div class="stat-list" id="stats-b"></div>
+      </div>
+    </div>
+
+    <!-- Direct Comparison Table -->
+    <div class="card" style="margin-top: 16px;">
+      <h2>Direct Comparison (Final Stats: A vs B)</h2>
+      <table class="summary-table">
+        <thead>
+          <tr>
+            <th>Stat</th>
+            <th>Weapon A (Base → Final)</th>
+            <th>Weapon B (Base → Final)</th>
+            <th>Difference (A - B)</th>
+          </tr>
+        </thead>
+        <tbody id="comparison-body"></tbody>
+      </table>
+    </div>
+
+    <!-- Custom Data Input Forms -->
+    <div class="inputs-section">
+      <div class="card">
+        <h2>Add Custom Weapon</h2>
+        <div class="row">
+          <input type="text" id="new-w-name" placeholder="Weapon Name (e.g., MK-18 Mod)" style="flex:1;" />
+        </div>
+        <div class="form-grid">
+          <input type="number" id="new-w-damage" placeholder="Damage (0-100)" />
+          <input type="number" id="new-w-fireRate" placeholder="Fire Rate (0-100)" />
+          <input type="number" id="new-w-range" placeholder="Range (0-100)" />
+          <input type="number" id="new-w-accuracy" placeholder="Accuracy (0-100)" />
+          <input type="number" id="new-w-mobility" placeholder="Mobility (0-100)" />
+          <input type="number" id="new-w-mag" placeholder="Mag Size" />
+        </div>
+        <button id="add-weapon-btn">Add Weapon</button>
+      </div>
+
+      <div class="card">
+        <h2>Add Custom Attachment</h2>
+        <div class="row">
+          <select id="new-att-slot">
+            <option value="Muzzle">Muzzle</option>
+            <option value="Barrel">Barrel</option>
+            <option value="Optic">Optic</option>
+            <option value="Magazine">Magazine</option>
+            <option value="Stock">Stock</option>
+          </select>
+          <input type="text" id="new-att-name" placeholder="Attachment Name" style="flex:1;" />
+        </div>
+        <div class="form-grid">
+          <input type="number" id="new-att-damage" placeholder="Δ Damage" />
+          <input type="number" id="new-att-fireRate" placeholder="Δ Fire Rate" />
+          <input type="number" id="new-att-range" placeholder="Δ Range" />
+          <input type="number" id="new-att-accuracy" placeholder="Δ Accuracy" />
+          <input type="number" id="new-att-mobility" placeholder="Δ Mobility" />
+          <input type="number" id="new-att-mag" placeholder="Δ Mag Size" />
+        </div>
+        <button id="add-att-btn">Add Attachment</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STAT_KEYS = [
+      { key: "damage", label: "Damage", max: 100 },
+      { key: "fireRate", label: "Fire Rate", max: 100 },
+      { key: "range", label: "Range", max: 100 },
+      { key: "accuracy", label: "Accuracy", max: 100 },
+      { key: "mobility", label: "Mobility", max: 100 },
+      { key: "mag", label: "Mag Size", max: 120 }
+    ];
+
+    const SLOTS = ["Muzzle", "Barrel", "Optic", "Magazine", "Stock"];
+
+    const weapons = [
+      { id: "w1", name: "AR-47 Standard", damage: 68, fireRate: 62, range: 64, accuracy: 58, mobility: 60, mag: 40 },
+      { id: "w2", name: "LMG-100 Heavy", damage: 72, fireRate: 55, range: 70, accuracy: 52, mobility: 42, mag: 100 },
+      { id: "w3", name: "SMG-60 Drum", damage: 48, fireRate: 84, range: 40, accuracy: 64, mobility: 82, mag: 60 }
+    ];
+
+    const attachments = [
+      { id: "none", slot: "ALL", name: "None", mods: { damage: 0, fireRate: 0, range: 0, accuracy: 0, mobility: 0, mag: 0 } },
+      { id: "m1", slot: "Muzzle", name: "Suppressor", mods: { damage: -2, fireRate: 0, range: 6, accuracy: 4, mobility: -3, mag: 0 } },
+      { id: "m2", slot: "Muzzle", name: "Muzzle Brake", mods: { damage: 0, fireRate: 0, range: 0, accuracy: 9, mobility: -2, mag: 0 } },
+      { id: "b1", slot: "Barrel", name: "Long Heavy Barrel", mods: { damage: 4, fireRate: -4, range: 14, accuracy: 6, mobility: -8, mag: 0 } },
+      { id: "b2", slot: "Barrel", name: "Short CQB Barrel", mods: { damage: -3, fireRate: 6, range: -10, accuracy: -4, mobility: 12, mag: 0 } },
+      { id: "o1", slot: "Optic", name: "Red Dot Sight", mods: { damage: 0, fireRate: 0, range: 2, accuracy: 5, mobility: 0, mag: 0 } },
+      { id: "o2", slot: "Optic", name: "Laser / Optic Combo", mods: { damage: 0, fireRate: 0, range: 4, accuracy: 10, mobility: -1, mag: 0 } },
+      { id: "g1", slot: "Magazine", name: "100-Round Drum", mods: { damage: 0, fireRate: -3, range: 0, accuracy: -5, mobility: -14, mag: 60 } },
+      { id: "g2", slot: "Magazine", name: "60-Round Single Drum", mods: { damage: 0, fireRate: -1, range: 0, accuracy: -2, mobility: -6, mag: 20 } },
+      { id: "g3", slot: "Magazine", name: "40-Round Light Mag", mods: { damage: 0, fireRate: 2, range: 0, accuracy: 2, mobility: 8, mag: 0 } },
+      { id: "s1", slot: "Stock", name: "Tactical Stock", mods: { damage: 0, fireRate: 0, range: 0, accuracy: 8, mobility: -4, mag: 0 } },
+      { id: "s2", slot: "Stock", name: "No Stock", mods: { damage: 0, fireRate: 0, range: -4, accuracy: -9, mobility: 14, mag: 0 } }
+    ];
+
+    const state = {
+      a: { weaponId: "w1", att: { Muzzle: "none", Barrel: "none", Optic: "none", Magazine: "none", Stock: "none" } },
+      b: { weaponId: "w2", att: { Muzzle: "none", Barrel: "none", Optic: "none", Magazine: "none", Stock: "none" } }
+    };
+
+    function getWeapon(id) {
+      return weapons.find(w => w.id === id) || weapons[0];
+    }
+
+    function getAttachment(id) {
+      return attachments.find(a => a.id === id) || attachments[0];
+    }
+
+    function computeStats(side) {
+      const base = getWeapon(state[side].weaponId);
+      const final = {};
+      const delta = {};
+      STAT_KEYS.forEach(({ key }) => {
+        let d = 0;
+        SLOTS.forEach(slot => {
+          const att = getAttachment(state[side].att[slot]);
+          d += (att.mods[key] || 0);
+        });
+        delta[key] = d;
+        final[key] = Math.max(0, base[key] + d);
+      });
+      return { base, final, delta };
+    }
+
+    function formatDelta(val) {
+      if (val > 0) return `<span class="delta-pos">+${val}</span>`;
+      if (val < 0) return `<span class="delta-neg">${val}</span>`;
+      return `<span class="delta-zero">0</span>`;
+    }
+
+    function renderWeaponSelectors() {
+      ["a", "b"].forEach(side => {
+        const sel = document.getElementById(`select-${side}`);
+        sel.innerHTML = weapons.map(w => `<option value="${w.id}" ${w.id === state[side].weaponId ? "selected" : ""}>${w.name}</option>`).join("");
+        sel.onchange = e => {
+          state[side].weaponId = e.target.value;
+          renderAll();
+        };
+      });
+    }
+
+    function renderAttachmentSelectors() {
+      ["a", "b"].forEach(side => {
+        const container = document.getElementById(`attachments-${side}`);
+        container.innerHTML = SLOTS.map(slot => {
+          const opts = attachments.filter(a => a.slot === "ALL" || a.slot === slot);
+          return `
+            <div class="att-slot">
+              <label>${slot}</label>
+              <select data-side="${side}" data-slot="${slot}">
+                ${opts.map(a => `<option value="${a.id}" ${state[side].att[slot] === a.id ? "selected" : ""}>${a.name}</option>`).join("")}
+              </select>
+            </div>
+          `;
+        }).join("");
+
+        container.querySelectorAll("select").forEach(sel => {
+          sel.onchange = e => {
+            state[e.target.dataset.side].att[e.target.dataset.slot] = e.target.value;
+            renderStats();
+          };
+        });
+      });
+    }
+
+    function renderStats() {
+      const calcA = computeStats("a");
+      const calcB = computeStats("b");
+
+      [["a", calcA], ["b", calcB]].forEach(([side, calc]) => {
+        const list = document.getElementById(`stats-${side}`);
+        list.innerHTML = STAT_KEYS.map(({ key, label, max }) => {
+          const bVal = calc.base[key];
+          const fVal = calc.final[key];
+          const dVal = calc.delta[key];
+          const bPct = Math.min(100, (bVal / max) * 100);
+          const fPct = Math.min(100, (fVal / max) * 100);
+          const modClass = dVal >= 0 ? "bar-final-pos" : "bar-final-neg";
+          return `
+            <div class="stat-item">
+              <div class="stat-top">
+                <span>${label}</span>
+                <span>${bVal} → <strong>${fVal}</strong> (${formatDelta(dVal)})</span>
+              </div>
+              <div class="bar-bg">
+                <div class="${modClass}" style="width: ${Math.max(bPct, fPct)}%"></div>
+                <div class="bar-base" style="width: ${Math.min(bPct, fPct)}%"></div>
+              </div>
+            </div>
+          `;
+        }).join("");
+      });
+
+      const tbody = document.getElementById("comparison-body");
+      tbody.innerHTML = STAT_KEYS.map(({ key, label }) => {
+        const diff = calcA.final[key] - calcB.final[key];
+        return `
+          <tr>
+            <td>${label}</td>
+            <td>${calcA.base[key]} → <strong>${calcA.final[key]}</strong> (${formatDelta(calcA.delta[key])})</td>
+            <td>${calcB.base[key]} → <strong>${calcB.final[key]}</strong> (${formatDelta(calcB.delta[key])})</td>
+            <td>${formatDelta(diff)}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function renderAll() {
+      renderWeaponSelectors();
+      renderAttachmentSelectors();
+      renderStats();
+    }
+
+    document.getElementById("add-weapon-btn").onclick = () => {
+      const name = document.getElementById("new-w-name").value.trim();
+      if (!name) return;
+      const newW = {
+        id: "w_" + Date.now(),
+        name,
+        damage: Number(document.getElementById("new-w-damage").value) || 0,
+        fireRate: Number(document.getElementById("new-w-fireRate").value) || 0,
+        range: Number(document.getElementById("new-w-range").value) || 0,
+        accuracy: Number(document.getElementById("new-w-accuracy").value) || 0,
+        mobility: Number(document.getElementById("new-w-mobility").value) || 0,
+        mag: Number(document.getElementById("new-w-mag").value) || 0
+      };
+      weapons.push(newW);
+      state.a.weaponId = newW.id;
+      document.getElementById("new-w-name").value = "";
+      renderAll();
+    };
+
+    document.getElementById("add-att-btn").onclick = () => {
+      const name = document.getElementById("new-att-name").value.trim();
+      const slot = document.getElementById("new-att-slot").value;
+
+      if (!name) return;
+      const newAtt = {
+        id: "a_" + Date.now(),
+        slot,
+        name,
+        mods: {
+          damage: Number(document.getElementById("new-att-damage").value) || 0,
+          fireRate: Number(document.getElementById("new-att-fireRate").value) || 0,
+          range: Number(document.getElementById("new-att-range").value) || 0,
+          accuracy: Number(document.getElementById("new-att-accuracy").value) || 0,
+          mobility: Number(document.getElementById("new-att-mobility").value) || 0,
+          mag: Number(document.getElementById("new-att-mag").value) || 0
+        }
+      };
+      attachments.push(newAtt);
+      state.a.att[slot] = newAtt.id;
+      document.getElementById("new-att-name").value = "";
+      renderAll();
+    };
+
+    renderAll();
+  </script>
 </body>
 </html>
