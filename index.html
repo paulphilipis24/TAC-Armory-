@@ -5,11 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tac Armory — Tactical Intel Map and Weapon Analysis and Guide</title>
   <style>
-    /* ================================
-       1. Design Tokens & Palette
-       Dark Blue / Gray / Light Blue
-       Crisp 2px–4px Border Radii
-       ================================ */
     :root {
       --bg-base: #0b1120;
       --bg-surface: #0f172a;
@@ -22,8 +17,6 @@
       --accent: #38bdf8;
       --accent-hover: #60a5fa;
       --accent-dim: rgba(56, 189, 248, 0.14);
-
-      /* Status Badges */
       --buff: #22c55e;
       --buff-bg: rgba(34, 197, 94, 0.14);
       --buff-border: rgba(34, 197, 94, 0.35);
@@ -33,8 +26,10 @@
       --adjust: #f59e0b;
       --adjust-bg: rgba(245, 158, 11, 0.14);
       --adjust-border: rgba(245, 158, 11, 0.35);
-
-      /* Controls / Grid */
+      --slot-a: #38bdf8;
+      --slot-b: #f59e0b;
+      --slot-c: #a855f7;
+      --slot-d: #22c55e;
       --controls-bg: #0f172a;
       --grid-line: rgba(255, 255, 255, 0.04);
       --radius-sm: 2px;
@@ -54,22 +49,14 @@
       --accent: #0284c7;
       --accent-hover: #0369a1;
       --accent-dim: rgba(2, 132, 199, 0.12);
-
       --controls-bg: #f2f4f7;
       --grid-line: rgba(15, 23, 42, 0.045);
     }
 
-    /* ================================
-       2. Reset & Base Typography
-       ================================ */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-    }
-
-    html {
-      scroll-behavior: auto;
     }
 
     body {
@@ -77,25 +64,15 @@
       color: var(--text-primary);
       font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
       line-height: 1.55;
-      -webkit-font-smoothing: antialiased;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
     }
 
-    main {
-      flex: 1;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    button, select {
-      font-family: inherit;
-    }
+    main { flex: 1; }
+    a { color: inherit; text-decoration: none; }
+    button, select { font-family: inherit; }
 
     .container {
       width: 100%;
@@ -104,13 +81,9 @@
       padding: 0 20px;
     }
 
-    .view-hidden {
-      display: none !important;
-    }
+    .view-hidden { display: none !important; }
 
-    /* ================================
-       3. Sticky Navbar & 28px Controls
-       ================================ */
+    /* Navbar */
     .navbar {
       position: sticky;
       top: 0;
@@ -143,11 +116,9 @@
       text-transform: uppercase;
       color: var(--text-primary);
       cursor: pointer;
-      flex-shrink: 0;
     }
 
     .brand-mark {
-      display: inline-block;
       width: 11px;
       height: 11px;
       background-color: var(--accent);
@@ -158,56 +129,37 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      flex-shrink: 0;
     }
 
-    .theme-toggle {
+    .theme-toggle, .menu-toggle {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
       height: 28px;
-      padding: 0 9px;
       background: var(--bg-panel);
       border: 1px solid var(--border);
       color: var(--text-primary);
       border-radius: var(--radius-sm);
-      font-size: 0.72rem;
-      font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
-    .theme-toggle:hover {
-      border-color: var(--accent);
-      color: var(--accent);
+    .theme-toggle {
+      gap: 5px;
+      padding: 0 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
     }
 
     .menu-toggle {
-      display: inline-flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
       gap: 3px;
-      height: 28px;
       width: 28px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      cursor: pointer;
-      transition: border-color 0.15s ease;
-    }
-
-    .menu-toggle:hover {
-      border-color: var(--accent);
     }
 
     .menu-toggle .bar {
-      display: block;
       width: 14px;
       height: 1.5px;
       background-color: var(--text-primary);
-      border-radius: 1px;
     }
 
     .nav-links {
@@ -217,7 +169,6 @@
       right: 20px;
       min-width: 190px;
       flex-direction: column;
-      align-items: stretch;
       background-color: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -228,9 +179,7 @@
       z-index: 110;
     }
 
-    .nav-links.open {
-      display: flex;
-    }
+    .nav-links.open { display: flex; }
 
     .nav-links a {
       display: block;
@@ -239,18 +188,14 @@
       font-weight: 500;
       color: var(--text-muted);
       border-radius: var(--radius-sm);
-      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
-    .nav-links a:hover,
-    .nav-links a:focus {
+    .nav-links a:hover {
       background-color: var(--bg-panel-hover);
       color: var(--accent);
     }
 
-    /* ================================
-       4. Buttons
-       ================================ */
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -261,7 +206,6 @@
       font-weight: 600;
       border-radius: var(--radius-md);
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
       border: 1px solid transparent;
     }
 
@@ -271,20 +215,10 @@
       border-color: var(--accent);
     }
 
-    .btn-primary:hover {
-      background-color: var(--accent-hover);
-      border-color: var(--accent-hover);
-    }
-
     [data-theme="light"] .btn-primary {
       background-color: #0284c7;
       color: #ffffff;
       border-color: #0284c7;
-    }
-
-    [data-theme="light"] .btn-primary:hover {
-      background-color: #0369a1;
-      border-color: #0369a1;
     }
 
     .btn-outline {
@@ -298,11 +232,9 @@
       color: var(--accent);
     }
 
-    /* ================================
-       5. Hero Section
-       ================================ */
+    /* Sections & Hero */
     .hero {
-      padding: 56px 0 48px;
+      padding: 52px 0 44px;
       border-bottom: 1px solid var(--border-subtle);
       background-image:
         linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -321,71 +253,60 @@
       border: 1px solid rgba(56, 189, 248, 0.3);
       padding: 3px 8px;
       border-radius: var(--radius-sm);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .hero h1 {
-      font-size: clamp(1.75rem, 3.8vw, 2.55rem);
+      font-size: clamp(1.75rem, 3.8vw, 2.5rem);
       font-weight: 700;
       line-height: 1.18;
-      letter-spacing: -0.02em;
       max-width: 720px;
       margin-bottom: 12px;
     }
 
     .hero p {
-      font-size: 0.88rem;
+      font-size: 0.9rem;
       color: var(--text-muted);
       max-width: 560px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    .hero-actions .btn {
-      padding: 8px 14px;
-      font-size: 0.84rem;
-    }
-
-    /* ================================
-       6. Shared Section Styles
-       ================================ */
     section {
-      padding: 48px 0;
+      padding: 44px 0;
       border-bottom: 1px solid var(--border-subtle);
     }
 
-    .section-surface {
-      background-color: var(--bg-surface);
-    }
+    .section-surface { background-color: var(--bg-surface); }
 
-    .section-header {
+    .section-header, .view-header-bar {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 14px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
+    }
+
+    .view-header-bar {
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
     .section-tag {
+      display: block;
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--accent);
-      margin-bottom: 5px;
-      display: block;
+      margin-bottom: 4px;
     }
 
-    .section-header h2 {
+    .section-header h2, .view-header-bar h2 {
       font-size: 1.45rem;
       font-weight: 700;
-      color: var(--text-primary);
     }
 
     .section-sub {
@@ -397,38 +318,17 @@
     .legend-note {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
       gap: 6px 10px;
       font-size: 0.8rem;
       color: var(--text-muted);
       margin-top: 8px;
     }
 
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      white-space: nowrap;
-    }
-
     .legend-buff { color: var(--buff); font-weight: 700; }
     .legend-nerf { color: var(--nerf); font-weight: 700; }
     .legend-adjust { color: var(--adjust); font-weight: 700; }
 
-    .view-header-bar {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 24px;
-      padding-bottom: 18px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    /* ================================
-       7. Featured Blog Carousel
-       ================================ */
+    /* Blog Carousel */
     .blog-carousel-viewport {
       overflow: hidden;
       width: 100%;
@@ -437,38 +337,23 @@
       user-select: none;
     }
 
-    .blog-carousel-viewport:active {
-      cursor: grabbing;
-    }
-
     .blog-track {
       display: flex;
-      flex-direction: row;
-      align-items: stretch;
-      width: 100%;
       transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
       will-change: transform;
     }
 
-    .blog-track.no-transition {
-      transition: none;
-    }
+    .blog-track.no-transition { transition: none; }
 
     .blog-slide {
       flex: 0 0 100%;
       min-width: 100%;
-      max-width: 100%;
-      padding: 0 9px;
-      box-sizing: border-box;
+      padding: 0 6px;
       display: flex;
     }
 
-    .blog-slide .guide-card {
-      width: 100%;
-      min-height: 168px;
-    }
-
     .guide-card {
+      width: 100%;
       background-color: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
@@ -476,17 +361,11 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .guide-card:hover {
-      background-color: var(--bg-panel-hover);
-      border-color: var(--accent);
+      min-height: 160px;
     }
 
     .guide-meta {
       display: flex;
-      align-items: center;
       justify-content: space-between;
       font-size: 0.75rem;
       margin-bottom: 10px;
@@ -499,46 +378,27 @@
       border-radius: var(--radius-sm);
       font-weight: 600;
       text-transform: uppercase;
-      letter-spacing: 0.04em;
     }
 
-    .guide-date {
-      color: var(--text-muted);
-    }
-
-    .guide-card h3 {
-      font-size: 1.08rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-      color: var(--text-primary);
-    }
-
-    .guide-card p {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-      margin-bottom: 16px;
-    }
+    .guide-date { color: var(--text-muted); }
+    .guide-card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .guide-card p { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 14px; }
 
     .card-link {
       font-size: 0.85rem;
       font-weight: 600;
       color: var(--accent);
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
       background: none;
       border: none;
       padding: 0;
       cursor: pointer;
-    }
-
-    .card-link:hover {
-      color: var(--accent-hover);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .carousel-dots {
       display: flex;
-      align-items: center;
       justify-content: center;
       gap: 8px;
       margin-top: 14px;
@@ -551,8 +411,6 @@
       background-color: var(--border);
       border: none;
       cursor: pointer;
-      padding: 0;
-      transition: background-color 0.2s ease, width 0.2s ease;
     }
 
     .carousel-dot.active {
@@ -560,9 +418,7 @@
       width: 34px;
     }
 
-    /* ================================
-       8. Meta Watch & Patch Rows
-       ================================ */
+    /* Patch Rows */
     .patch-list {
       background-color: var(--bg-panel);
       border: 1px solid var(--border);
@@ -572,112 +428,30 @@
 
     .patch-row {
       display: grid;
-      grid-template-columns: 140px 1fr;
-      grid-template-areas:
-        "game head"
-        "game summary";
-      align-items: start;
-      gap: 6px 16px;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 6px;
       padding: 15px 18px;
       border-bottom: 1px solid var(--border-subtle);
       font-size: 0.875rem;
-      transition: background-color 0.15s ease;
     }
 
-    .patch-row:last-child {
-      border-bottom: none;
-    }
-
-    .patch-row:hover {
-      background-color: var(--bg-panel-hover);
-    }
-
-    .patch-game {
-      grid-area: game;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      padding-top: 2px;
-    }
-
-    .patch-head {
-      grid-area: head;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .patch-weapon {
-      font-weight: 700;
-      color: var(--text-primary);
-      font-size: 0.95rem;
-    }
-
-    .patch-summary {
-      grid-area: summary;
-      color: var(--text-muted);
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .patch-row:last-child { border-bottom: none; }
+    .patch-game { font-size: 0.76rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+    .patch-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .patch-weapon { font-weight: 700; font-size: 0.95rem; }
+    .patch-summary { color: var(--text-muted); display: flex; flex-direction: column; gap: 6px; }
 
     .change-line {
       display: grid;
       grid-template-columns: 16px minmax(0, 1fr);
       align-items: baseline;
       column-gap: 8px;
-      width: 100%;
     }
 
-    .change-copy {
-      min-width: 0;
-      word-break: break-word;
-    }
+    .arrow-buff { color: var(--buff); font-weight: 700; text-align: center; }
+    .arrow-nerf { color: var(--nerf); font-weight: 700; text-align: center; }
+    .mode-tag { font-size: 0.76rem; font-weight: 600; color: var(--text-primary); }
 
-    .mode-tag {
-      font-size: 0.76rem;
-      font-weight: 600;
-      color: var(--text-primary);
-      opacity: 0.9;
-      white-space: nowrap;
-    }
-
-    .change-sep {
-      display: none;
-    }
-
-    .arrow-buff {
-      color: var(--buff);
-      font-weight: 700;
-      flex-shrink: 0;
-      white-space: nowrap;
-      line-height: 1;
-      text-align: center;
-    }
-
-    .arrow-nerf {
-      color: var(--nerf);
-      font-weight: 700;
-      flex-shrink: 0;
-      white-space: nowrap;
-      line-height: 1;
-      text-align: center;
-    }
-
-    .arrow-adjust {
-      color: var(--adjust);
-      font-weight: 700;
-      flex-shrink: 0;
-      white-space: nowrap;
-      line-height: 1;
-      text-align: center;
-    }
-
-    /* Colored status badges next to weapon names */
     .status-badge {
       display: inline-flex;
       align-items: center;
@@ -686,45 +460,16 @@
       border-radius: var(--radius-sm);
       font-size: 0.68rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
       text-transform: uppercase;
       border: 1px solid transparent;
-      line-height: 1.2;
-      white-space: nowrap;
     }
 
-    .status-buff {
-      color: var(--buff);
-      background-color: var(--buff-bg);
-      border-color: var(--buff-border);
-    }
+    .status-buff { color: var(--buff); background: var(--buff-bg); border-color: var(--buff-border); }
+    .status-nerf { color: var(--nerf); background: var(--nerf-bg); border-color: var(--nerf-border); }
+    .status-adjust { color: var(--adjust); background: var(--adjust-bg); border-color: var(--adjust-border); }
 
-    .status-nerf {
-      color: var(--nerf);
-      background-color: var(--nerf-bg);
-      border-color: var(--nerf-border);
-    }
-
-    .status-adjust {
-      color: var(--adjust);
-      background-color: var(--adjust-bg);
-      border-color: var(--adjust-border);
-    }
-
-    .status-arrow {
-      font-size: 0.62rem;
-      line-height: 1;
-      flex-shrink: 0;
-    }
-
-    /* ================================
-       9. Comparator Card on Homepage
-       ================================ */
-    .games-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 480px);
-      gap: 16px;
-    }
+    /* Comparator Card on Home */
+    .games-grid { display: grid; grid-template-columns: minmax(0, 480px); gap: 16px; }
 
     .game-card {
       background-color: var(--bg-panel);
@@ -735,58 +480,25 @@
       flex-direction: column;
       text-align: left;
       cursor: pointer;
-      padding: 0;
       width: 100%;
       color: inherit;
-      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
     }
 
-    .game-card:hover {
-      border-color: var(--accent);
-      background-color: var(--bg-panel-hover);
-      transform: translateY(-2px);
-    }
+    .game-card:hover { border-color: var(--accent); }
 
     .game-thumb {
       position: relative;
-      overflow: hidden;
-      height: 180px;
-      width: 100%;
+      height: 160px;
       display: flex;
       align-items: center;
       justify-content: center;
       background-color: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
-      background-image:
-        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
-        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
-      background-size: 20px 20px;
-    }
-
-    .game-thumb img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .game-thumb-overlay {
-      position: absolute;
-      inset: 0;
-      background-color: rgba(0, 0, 0, 0.25);
-      pointer-events: none;
     }
 
     .game-acronym-badge {
-      position: relative;
-      z-index: 2;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
       padding: 6px 14px;
-      background-color: rgba(2, 6, 23, 0.82);
+      background-color: rgba(2, 6, 23, 0.85);
       color: #f8fafc;
       border: 1px solid rgba(56, 189, 248, 0.65);
       border-radius: var(--radius-sm);
@@ -795,86 +507,10 @@
       letter-spacing: 0.1em;
     }
 
-    .game-body {
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
+    .game-body { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+    .game-body span { font-size: 0.85rem; font-weight: 600; color: var(--accent); }
 
-    .game-body h3 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .game-body span {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--accent);
-    }
-
-    /* ================================
-       10. Future Projects & Coming Soon
-       ================================ */
-    .projects-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-    }
-
-    .project-slot {
-      background-color: var(--bg-panel);
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    [data-theme="light"] .project-slot {
-      background-color: #f2f4f7;
-      border-color: #cbd5e1;
-    }
-
-    .slot-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .slot-header h3 {
-      font-size: 1.02rem;
-      font-weight: 700;
-      color: var(--text-primary);
-    }
-
-    .slot-badge {
-      display: inline-flex;
-      align-items: center;
-      font-size: 0.68rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 3px 8px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background-color: var(--bg-surface);
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .project-slot p {
-      font-size: 0.875rem;
-      color: var(--text-muted);
-    }
-
-    /* ================================
-       11. Nerfs & Buffs Game Window
-       ================================ */
+    /* Patch Window Controls */
     .game-window {
       background-color: var(--bg-panel);
       border: 1px solid var(--border);
@@ -886,45 +522,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
       padding: 16px 20px;
+      background-image: linear-gradient(135deg, #fef08a 0%, #facc15 65%, #f8fafc 100%);
       color: #0f172a;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-    }
-
-    .window-title-group {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .window-title-group h3 {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #0f172a;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-      line-height: 1.2;
     }
 
     .window-entry-count {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background-color: rgba(2, 6, 23, 0.82);
+      background-color: rgba(2, 6, 23, 0.85);
       color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.25);
       padding: 4px 10px;
       border-radius: var(--radius-sm);
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.06em;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-
-    .theme-codm {
-      background-image: linear-gradient(135deg, #fef08a 0%, #fde047 28%, #facc15 58%, #fbbf24 76%, #e2e8f0 90%, #f8fafc 100%);
     }
 
     .window-controls {
@@ -941,22 +550,15 @@
       flex-wrap: wrap;
       align-items: center;
       gap: 10px 16px;
-      width: 100%;
     }
 
     .control-group {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: var(--text-muted);
-      flex: 0 0 auto;
-    }
-
-    .control-group > span {
-      flex-shrink: 0;
-      white-space: nowrap;
     }
 
     .tactical-select {
@@ -965,98 +567,53 @@
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
       padding: 4px 8px;
-      height: 26px;
-      font-size: 0.74rem;
-      font-weight: 500;
+      height: 28px;
+      font-size: 0.76rem;
       cursor: pointer;
-      min-width: 112px;
-      width: auto;
     }
 
-    .tactical-select:focus {
-      outline: none;
-      border-color: var(--accent);
-    }
-
-    .tag-slider-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      width: 100%;
-    }
+    .tag-slider-wrap { display: flex; flex-direction: column; gap: 3px; }
 
     .tag-strip {
       display: flex;
       flex-wrap: nowrap;
       overflow-x: auto;
-      overflow-y: hidden;
-      white-space: nowrap;
       gap: 6px;
-      padding-bottom: 2px;
-      -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
-      -ms-overflow-style: none;
-      position: relative;
-      z-index: 1;
     }
 
-    .tag-strip::-webkit-scrollbar {
-      display: none;
-    }
+    .tag-strip::-webkit-scrollbar { display: none; }
 
     .tag-scrollbar-track {
       width: 100%;
       height: 3px;
-      background-color: transparent;
-      border: none;
-      outline: none;
-      box-shadow: none;
       border-radius: 999px;
-      position: relative;
       overflow: hidden;
-      margin-top: 3px;
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.25s ease;
     }
 
-    .tag-slider-wrap.is-scrolling .tag-scrollbar-track {
-      opacity: 1;
-    }
+    .tag-slider-wrap.is-scrolling .tag-scrollbar-track { opacity: 1; }
 
     .tag-scrollbar-thumb {
       height: 100%;
       width: 35%;
       background-color: rgba(148, 163, 184, 0.45);
       border-radius: 999px;
-      transform: translateX(0%);
-      transition: transform 0.12s ease-out, width 0.12s ease-out;
-      pointer-events: none;
-    }
-
-    [data-theme="light"] .tag-scrollbar-thumb {
-      background-color: rgba(100, 116, 139, 0.35);
     }
 
     .season-tag {
       flex: 0 0 auto;
-      display: inline-flex;
-      align-items: center;
-      height: 22px;
-      padding: 2px 7px;
-      font-size: 0.66rem;
+      height: 24px;
+      padding: 0 8px;
+      font-size: 0.68rem;
       font-weight: 600;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       background-color: var(--bg-panel);
       color: var(--text-muted);
       cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .season-tag:hover {
-      border-color: var(--accent);
-      color: var(--accent);
     }
 
     .season-tag.active {
@@ -1065,352 +622,500 @@
       color: #020617;
     }
 
-    [data-theme="light"] .season-tag.active {
-      background-color: #0284c7;
-      border-color: #0284c7;
-      color: #ffffff;
-    }
-
-    .empty-state {
-      padding: 28px 20px;
-      text-align: center;
-      font-size: 0.875rem;
+    /* Comparator */
+    .comp-header-desc {
+      margin-top: 6px;
+      font-size: 0.88rem;
       color: var(--text-muted);
     }
 
-    /* ================================
-       12. Dedicated Comparator Page
-       ================================ */
-    .comp-controls {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-bottom: 20px;
-    }
-
-    .comp-picker {
+    .comp-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+      padding: 14px 16px;
       background-color: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
     }
 
-    .comp-picker label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--accent);
-    }
-
-    .comp-table {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
-
-    .stat-row {
+    .comp-toolbar-meta {
       display: flex;
       flex-direction: column;
       gap: 6px;
+      flex: 1 1 280px;
     }
 
-    .stat-header {
-      display: flex;
-      justify-content: space-between;
+    .comp-toolbar-status { font-size: 0.84rem; font-weight: 700; }
+    .comp-active-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    .comp-pill {
+      display: inline-flex;
       align-items: center;
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .stat-name {
-      color: var(--text-primary);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      font-size: 0.74rem;
-    }
-
-    .stat-val-a { color: var(--accent); font-weight: 700; }
-    .stat-val-b { color: var(--adjust); font-weight: 700; }
-
-    .stat-bars {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .bar-track {
-      height: 8px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-    }
-
-    .bar-fill-a {
-      height: 100%;
-      background-color: var(--accent);
-      transition: width 0.25s ease;
-    }
-
-    .bar-fill-b {
-      height: 100%;
-      background-color: var(--adjust);
-      transition: width 0.25s ease;
-    }
-
-    /* ================================
-       13. Dedicated Blog Article View
-       ================================ */
-    .article-card {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 26px;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-
-    .article-card h3 {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 6px;
-    }
-
-    .article-card p {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-    }
-
-    .article-block {
-      padding-top: 16px;
-      border-top: 1px solid var(--border-subtle);
-    }
-
-    /* ================================
-       14. Design Metrics View
-       ================================ */
-    .metrics-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .metrics-card {
-      background-color: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-    }
-
-    .metrics-card.full-width {
-      grid-column: 1 / -1;
-    }
-
-    .metrics-card h3 {
-      font-size: 1.02rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .metrics-desc {
-      font-size: 0.84rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .swatch-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-      gap: 10px;
-    }
-
-    .swatch-item {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 8px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-sm);
-    }
-
-    .swatch-color {
-      width: 32px;
-      height: 32px;
-      border-radius: var(--radius-sm);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      flex-shrink: 0;
-    }
-
-    .swatch-info {
-      display: flex;
-      flex-direction: column;
-      font-size: 0.74rem;
-      line-height: 1.3;
-    }
-
-    .swatch-info code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      color: var(--text-primary);
-      font-weight: 600;
-    }
-
-    .swatch-info span {
-      color: var(--text-muted);
-    }
-
-    .gradient-specimen {
-      height: 40px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      padding: 0 12px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #0f172a;
-      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
-    }
-
-    .metrics-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.84rem;
-    }
-
-    .metrics-table th,
-    .metrics-table td {
-      text-align: left;
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .metrics-table th {
-      color: var(--text-muted);
+      gap: 6px;
+      padding: 3px 8px;
       font-size: 0.72rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .metrics-table code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.76rem;
-      color: var(--accent);
-      background: var(--accent-dim);
-      padding: 2px 6px;
+      font-weight: 700;
       border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
     }
 
-    .radius-demo {
+    .comp-pill-dot { width: 7px; height: 7px; border-radius: 50%; }
+
+    .comp-pill-x {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      padding: 0 2px;
+    }
+
+    .comp-pill-x:hover:not(:disabled) { color: var(--nerf); }
+    .comp-pill-x:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .comp-toolbar-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+    .comp-plus-btn {
+      width: 30px;
+      height: 30px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 60px;
-      height: 28px;
-      border: 1px solid var(--accent);
-      background: var(--accent-dim);
-      color: var(--text-primary);
-      font-size: 0.72rem;
-      font-weight: 600;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--accent);
+      background-color: var(--accent-dim);
+      color: var(--accent);
+      cursor: pointer;
     }
 
-    .specimen-row {
+    .comp-plus-btn:disabled {
+      opacity: 0.45;
+      border-style: solid;
+      border-color: var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    .comp-add-btn {
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--accent);
+      background-color: var(--accent-dim);
+      color: var(--accent);
+      cursor: pointer;
+    }
+
+    .comp-add-btn:disabled {
+      opacity: 0.45;
+      border-style: solid;
+      border-color: var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    .comp-remove-weapon-btn {
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #ff4d4f;
+      background-color: rgba(239, 68, 68, 0.16);
+      color: #ff6b6d;
+      box-shadow: 0 0 0 1px rgba(255, 77, 79, 0.25);
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .comp-remove-weapon-btn:hover:not(:disabled),
+    .comp-remove-weapon-btn:focus-visible:not(:disabled) {
+      border-color: #ff787a;
+      background-color: rgba(239, 68, 68, 0.24);
+      box-shadow: 0 0 10px rgba(255, 77, 79, 0.45);
+    }
+
+    .comp-remove-weapon-btn:disabled {
+      opacity: 0.35;
+      border-color: var(--nerf-border);
+      box-shadow: none;
+      cursor: not-allowed;
+    }
+
+    .comp-equip-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 10px;
-      padding: 12px;
+      margin-top: 16px;
+    }
+
+    .comp-stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comp-stage-header h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .comp-stage-divider {
+      height: 1px;
+      background-color: var(--border);
+      margin: 22px 0;
+    }
+
+    .comp-add-btn:disabled {
+      opacity: 0.45;
+      border-style: solid;
+      border-color: var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      cursor: not-allowed;
+    }
+
+    .comp-remove-weapon-btn {
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--nerf-border);
+      background-color: var(--nerf-bg);
+      color: var(--nerf);
+      cursor: pointer;
+    }
+
+    .comp-remove-weapon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .comp-stage-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .comp-stage-header h3 {
+      font-size: 0.96rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .comp-stage-divider {
+      height: 1px;
+      background-color: var(--border);
+      margin: 26px 0;
+    }
+
+    .comp-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .comp-slot-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-top-width: 3px;
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .comp-slot-card[data-slot="0"] { border-top-color: var(--slot-a); }
+    .comp-slot-card[data-slot="1"] { border-top-color: var(--slot-b); }
+    .comp-slot-card[data-slot="2"] { border-top-color: var(--slot-c); }
+    .comp-slot-card[data-slot="3"] { border-top-color: var(--slot-d); }
+
+    .comp-slot-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .comp-slot-tag {
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .comp-slot-meta-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .comp-slot-count {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 3px 7px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border);
+      color: var(--accent);
+    }
+
+    .comp-slot-minus-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--nerf-border);
+      background-color: var(--nerf-bg);
+      color: var(--nerf);
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .comp-slot-minus-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .comp-weapon-pickers {
+      display: grid;
+      grid-template-columns: 100px minmax(0, 1fr);
+      gap: 8px;
+    }
+
+    .comp-weapon-pickers .tactical-select { width: 100%; height: 32px; }
+
+    .comp-attachments-list { display: flex; flex-direction: column; gap: 6px; }
+
+    .att-row { display: flex; align-items: center; gap: 8px; }
+
+    .att-slot-label {
+      width: 82px;
+      text-align: left;
+      font-size: 0.65rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      flex-shrink: 0;
+    }
+
+    .att-select {
+      flex: 1 1 auto;
+      min-width: 0;
+      height: 30px;
+      padding: 0 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+    }
+
+    .att-select.is-equipped {
+      border-color: var(--accent);
+      background-color: var(--accent-dim);
+    }
+
+    .comp-code-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
       background-color: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-sm);
     }
 
-    /* ================================
-       15. Footer & Modal
-       ================================ */
+    .comp-code-value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .comp-copy-btn {
+      padding: 4px 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-panel);
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .comp-sections-wrap {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .comp-section-card {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .comp-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .comp-section-head h3 {
+      font-size: 0.88rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .comp-save-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background-color: var(--bg-surface);
+      color: var(--text-muted);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .comp-save-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .stat-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+    .stat-table th, .stat-table td {
+      padding: 8px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-table th { font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); }
+    .stat-table tr:last-child td { border-bottom: none; }
+
+    .val-best { color: var(--buff); font-weight: 800; }
+    .val-worst { color: var(--nerf); font-weight: 800; }
+    .val-mid { color: var(--adjust); font-weight: 700; }
+    .val-neutral { color: var(--text-primary); font-weight: 600; }
+
+    /* Weapon-colored stat cells with rank-based colored underlines */
+    .stat-val-cell {
+      font-weight: 800;
+      text-decoration-line: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+      text-decoration-skip-ink: auto;
+    }
+
+    .comp-rank-1,
+    .rank-u-1 {
+      text-decoration-line: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+      text-decoration-skip-ink: auto;
+      text-decoration-color: rgba(34, 197, 94, 0.8);
+    }
+
+    .comp-rank-2,
+    .rank-u-2 {
+      text-decoration-line: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+      text-decoration-skip-ink: auto;
+      text-decoration-color: rgba(234, 179, 8, 0.8);
+    }
+
+    .comp-rank-3,
+    .rank-u-3 {
+      text-decoration-line: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+      text-decoration-skip-ink: auto;
+      text-decoration-color: rgba(249, 115, 22, 0.8);
+    }
+
+    .comp-rank-4,
+    .rank-u-4 {
+      text-decoration-line: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 3px;
+      text-decoration-skip-ink: auto;
+      text-decoration-color: rgba(239, 68, 68, 0.8);
+    }
+
+    .rank-u-none { text-decoration: none; }
+
+    .comp-chat-footer {
+      margin-top: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .comp-feedback { font-size: 0.8rem; color: var(--adjust); font-weight: 600; }
+
     footer {
       background-color: var(--bg-surface);
       border-top: 1px solid var(--border);
-      padding: 22px 0;
+      padding: 20px 0;
       font-size: 0.82rem;
       color: var(--text-muted);
     }
 
     .footer-inner {
       display: flex;
-      align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 200;
-      background: rgba(2, 6, 23, 0.75);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+    @media (max-width: 1024px) {
+      .comp-slots-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
 
-    .modal-box {
-      width: 100%;
-      max-width: 440px;
-      background: var(--bg-panel);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    /* ================================
-       16. Responsive Breakpoints
-       ================================ */
     @media (max-width: 768px) {
-      .metrics-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    @media (max-width: 640px) {
-      .hero {
-        padding: 40px 0 36px;
-      }
-      .projects-grid,
-      .comp-controls {
-        grid-template-columns: 1fr;
-      }
-      .patch-row {
-        grid-template-columns: 1fr;
-        grid-template-areas:
-          "game"
-          "head"
-          "summary";
-        gap: 6px;
-      }
+      .comp-slots-grid, .comp-sections-wrap { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <!-- Sticky Top Navbar -->
   <header class="navbar">
     <div class="container nav-inner">
-      <a href="#home" class="brand" id="nav-brand-home">
+      <a href="#home" class="brand" data-view="home">
         <span class="brand-mark" aria-hidden="true"></span>
         TAC ARMORY
       </a>
@@ -1428,36 +1133,29 @@
       </div>
 
       <ul class="nav-links" id="nav-links">
-        <li><a href="#home" id="nav-home-link">Home</a></li>
-        <li><a href="#blog" id="nav-blog-link">Blog</a></li>
-        <li><a href="#patches" id="nav-patches-link">Buffs &amp; Nerfs</a></li>
-        <li><a href="#comparator" id="nav-comparator-link">Comparator</a></li>
-        <li><a href="#metrics" id="nav-metrics-link">Design Metrics</a></li>
+        <li><a href="#home" data-view="home">Home</a></li>
+        <li><a href="#blog" data-view="blog">Blog</a></li>
+        <li><a href="#patches" data-view="patches">Buffs &amp; Nerfs</a></li>
+        <li><a href="#comparator" data-view="comparator">Comparator</a></li>
       </ul>
     </div>
   </header>
 
   <main>
-    <!-- =============================
-         1. HOMEPAGE VIEW (#home-view)
-         ============================= -->
+    <!-- Home View -->
     <div id="home-view">
-      <!-- Hero Section -->
       <section class="hero">
         <div class="container">
           <span class="hero-eyebrow">Season Hub Intel</span>
           <h1>Tactical Intel, Map and Weapon Analysis and Guide</h1>
-          <p>
-            A clean gaming hub for weapon stat comparisons, seasonal balance breakdowns, and practical shooter guides.
-          </p>
+          <p>A clean gaming hub for weapon stat comparisons, seasonal balance breakdowns, and practical shooter guides.</p>
           <div class="hero-actions">
-            <button type="button" class="btn btn-primary" id="hero-open-comparator">Open Comparator</button>
-            <a href="#patch-notes" class="btn btn-outline" id="hero-latest-patches">Latest Patch Notes</a>
+            <button type="button" class="btn btn-primary" data-view="comparator">Open Comparator</button>
+            <button type="button" class="btn btn-outline" data-view="patches">Latest Patch Notes</button>
           </div>
         </div>
       </section>
 
-      <!-- Featured Blog Carousel -->
       <section id="featured">
         <div class="container">
           <div class="section-header">
@@ -1470,7 +1168,6 @@
 
           <div class="blog-carousel-viewport" id="blog-viewport">
             <div class="blog-track" id="blog-track">
-              <!-- Slide 1 -->
               <div class="blog-slide">
                 <article class="guide-card">
                   <div>
@@ -1481,10 +1178,9 @@
                     <h3>Mastering Game Sense &amp; Map Control</h3>
                     <p>Read spawn flips, control power positions, and anticipate enemy rotations before gunfights start.</p>
                   </div>
-                  <button type="button" class="card-link js-open-blog">Read Guide &rarr;</button>
+                  <button type="button" class="card-link" data-view="blog">Read Guide &rarr;</button>
                 </article>
               </div>
-              <!-- Slide 2 -->
               <div class="blog-slide">
                 <article class="guide-card">
                   <div>
@@ -1495,35 +1191,34 @@
                     <h3>Recoil Control &amp; Attachments</h3>
                     <p>Balance ADS movement speed, bullet spread control, and magazine capacity for ranked lobbies.</p>
                   </div>
-                  <button type="button" class="card-link js-open-blog">Read Guide &rarr;</button>
+                  <button type="button" class="card-link" data-view="blog">Read Guide &rarr;</button>
                 </article>
               </div>
             </div>
           </div>
 
-          <div class="carousel-dots" id="carousel-dots" aria-label="Featured blog slides">
+          <div class="carousel-dots" id="carousel-dots">
             <button type="button" class="carousel-dot active" data-index="0" aria-label="Slide 1"></button>
             <button type="button" class="carousel-dot" data-index="1" aria-label="Slide 2"></button>
           </div>
         </div>
       </section>
 
-      <!-- Meta Watch Section (CODM Only) -->
-      <section id="patch-notes" class="section-surface">
+      <section class="section-surface">
         <div class="container">
           <div class="section-header">
             <div>
               <span class="section-tag">Meta Watch</span>
               <h2>Weapon Buffs, Nerfs &amp; Patch Notes</h2>
               <p class="legend-note">
-                <span class="legend-item"><strong class="legend-buff">BUFF &#9650;</strong> = Improved</span>
-                <span aria-hidden="true">&middot;</span>
-                <span class="legend-item"><strong class="legend-nerf">NERF &#9660;</strong> = Reduced</span>
-                <span aria-hidden="true">&middot;</span>
-                <span class="legend-item"><strong class="legend-adjust">ADJUST &#8645;</strong> = Both Buff &amp; Nerf</span>
+                <span><strong class="legend-buff">BUFF &#9650;</strong> = Improved</span>
+                <span>&middot;</span>
+                <span><strong class="legend-nerf">NERF &#9660;</strong> = Reduced</span>
+                <span>&middot;</span>
+                <span><strong class="legend-adjust">ADJUST &#8645;</strong> = Both Buff &amp; Nerf</span>
               </p>
             </div>
-            <button type="button" class="btn btn-primary" id="open-patches-btn">Explore All Nerfs &amp; Buffs &rarr;</button>
+            <button type="button" class="btn btn-primary" data-view="patches">Explore All Nerfs &amp; Buffs &rarr;</button>
           </div>
 
           <div class="patch-list">
@@ -1531,21 +1226,20 @@
               <span class="patch-game">COD: Mobile</span>
               <div class="patch-head">
                 <span class="patch-weapon">BP50</span>
-                <span class="status-badge status-nerf">NERF <span class="status-arrow" aria-hidden="true">&#9660;</span></span>
+                <span class="status-badge status-nerf">NERF &#9660;</span>
               </div>
-              <span class="patch-summary">
-                <span class="change-line">
+              <div class="patch-summary">
+                <div class="change-line">
                   <span class="arrow-nerf" aria-hidden="true">&#9660;</span>
-                  <span class="change-copy">Reduced first damage range slightly and increased vertical recoil on extended mags. <span class="mode-tag">(MP only)</span></span>
-                </span>
-              </span>
+                  <span>Reduced first damage range slightly and increased vertical recoil on extended mags. <span class="mode-tag">(MP only)</span></span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Multi-Game Weapon Comparator (CODM Only) -->
-      <section id="comparator">
+      <section style="border-bottom: none;">
         <div class="container">
           <div class="section-header">
             <div>
@@ -1556,16 +1250,8 @@
           </div>
 
           <div class="games-grid">
-            <button type="button" class="game-card" id="open-codm-comparator">
+            <button type="button" class="game-card" data-view="comparator">
               <div class="game-thumb">
-                <img
-                  src="call%20of%20duty%20Mobile%20weapon%20comparator%20cover.jpg"
-                  alt="Call of Duty: Mobile weapon class comparator cover"
-                  loading="lazy"
-                  decoding="async"
-                  onerror="this.src='https://placehold.co/640x240/0f172a/38bdf8?text=CODM+Comparator'"
-                />
-                <div class="game-thumb-overlay" aria-hidden="true"></div>
                 <span class="game-acronym-badge">CODM</span>
               </div>
               <div class="game-body">
@@ -1576,42 +1262,38 @@
           </div>
         </div>
       </section>
-
-      <!-- Future Projects & Coming Soon -->
-      <section id="projects" class="section-surface" style="border-bottom: none;">
-        <div class="container">
-          <div class="section-header">
-            <div>
-              <span class="section-tag">Roadmap</span>
-              <h2>Future Projects &amp; Coming Soon</h2>
-            </div>
-            <p class="section-sub">Reserved workspace for upcoming Tac Armory utilities and analytics tools.</p>
-          </div>
-
-          <div class="projects-grid">
-            <div class="project-slot">
-              <div class="slot-header">
-                <h3>Probability-Weighted TTK Calculator</h3>
-                <span class="slot-badge">COMING SOON</span>
-              </div>
-              <p>Expected TTK and P10/P90 consistency bands to compare reliable damage profiles across distances.</p>
-            </div>
-
-            <div class="project-slot">
-              <div class="slot-header">
-                <h3>Sensitivity &amp; FOV Converter</h3>
-                <span class="slot-badge">PLANNED</span>
-              </div>
-              <p>Translate aim sensitivity and field-of-view settings cleanly across modes and devices.</p>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
 
-    <!-- =============================
-         2. NERFS & BUFFS VIEW (#patches-view)
-         ============================= -->
+    <!-- Blog View -->
+    <section id="blog-view" class="view-hidden" style="border-bottom: none;">
+      <div class="container">
+        <div class="view-header-bar">
+          <div>
+            <span class="section-tag">Tactical Guides</span>
+            <h2>Featured Articles</h2>
+          </div>
+          <button type="button" class="btn btn-outline" data-view="home">&larr; Back to Home</button>
+        </div>
+        <div class="games-grid" style="grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));">
+          <article class="guide-card">
+            <div>
+              <div class="guide-meta"><span class="tag-chip">Game Sense</span><span class="guide-date">Dec 2026</span></div>
+              <h3>Mastering Game Sense &amp; Map Control</h3>
+              <p>Anchor hardpoints early, read respawns after objective trades, and pre-aim high-traffic lanes before challenging.</p>
+            </div>
+          </article>
+          <article class="guide-card">
+            <div>
+              <div class="guide-meta"><span class="tag-chip">Loadouts</span><span class="guide-date">Dec 2026</span></div>
+              <h3>Recoil Control &amp; Attachments</h3>
+              <p>Pair suppressor range bonuses with ADS handling counters so your build stays snappy without losing consistency.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Patches View -->
     <section id="patches-view" class="view-hidden" style="border-bottom: none;">
       <div class="container">
         <div class="view-header-bar">
@@ -1619,175 +1301,63 @@
             <span class="section-tag">Archive &amp; Live Tracker</span>
             <h2>All Weapon Nerfs &amp; Buffs</h2>
             <p class="legend-note">
-              <span class="legend-item"><strong class="legend-buff">BUFF &#9650;</strong> = Improved</span>
-              <span aria-hidden="true">&middot;</span>
-              <span class="legend-item"><strong class="legend-nerf">NERF &#9660;</strong> = Reduced</span>
-              <span aria-hidden="true">&middot;</span>
-              <span class="legend-item"><strong class="legend-adjust">ADJUST &#8645;</strong> = Both Buff &amp; Nerf</span>
+              <span><strong class="legend-buff">BUFF &#9650;</strong> = Improved</span>
+              <span>&middot;</span>
+              <span><strong class="legend-nerf">NERF &#9660;</strong> = Reduced</span>
+              <span>&middot;</span>
+              <span><strong class="legend-adjust">ADJUST &#8645;</strong> = Both Buff &amp; Nerf</span>
             </p>
           </div>
-          <button type="button" class="btn btn-outline js-back-home">&larr; Back to Home</button>
+          <button type="button" class="btn btn-outline" data-view="home">&larr; Back to Home</button>
         </div>
-
         <div id="codm-patch-window-container"></div>
       </div>
     </section>
 
-    <!-- =============================
-         3. WEAPON COMPARATOR VIEW (#comparator-view)
-         ============================= -->
+    <!-- Comparator View -->
     <section id="comparator-view" class="view-hidden" style="border-bottom: none;">
       <div class="container">
         <div class="view-header-bar">
           <div>
-            <span class="section-tag">Stat Engine</span>
-            <h2>Call of Duty: Mobile Weapon Comparator</h2>
-            <p class="section-sub">Compare base weapon profiles side by side across damage, fire rate, accuracy, mobility, range, and control.</p>
+            <span class="section-tag">Stat Engine &bull; Gunsmith</span>
+            <h2>Call of Duty: Mobile 4-Weapon Comparator</h2>
+            <p class="comp-header-desc">Compare up to four weapons at a time.</p>
           </div>
-          <button type="button" class="btn btn-outline js-back-home">&larr; Back to Home</button>
+          <button type="button" class="btn btn-outline" data-view="home">&larr; Back to Home</button>
         </div>
 
-        <div class="comp-controls">
-          <div class="comp-picker">
-            <label for="weapon-a-select">Weapon A</label>
-            <select id="weapon-a-select" class="tactical-select"></select>
+        <div class="comp-toolbar">
+          <div class="comp-toolbar-meta">
+            <span class="comp-toolbar-status" id="comp-status-text">2/4 weapons active</span>
+            <div class="comp-active-pills" id="comp-active-pills"></div>
           </div>
-          <div class="comp-picker">
-            <label for="weapon-b-select">Weapon B</label>
-            <select id="weapon-b-select" class="tactical-select"></select>
+          <div class="comp-toolbar-actions">
+            <button type="button" class="comp-plus-btn" data-action="add-weapon" id="comp-top-plus-btn" aria-label="Add weapon" title="Add weapon">+</button>
           </div>
         </div>
 
-        <div class="comp-table" id="comp-stats-container"></div>
-      </div>
-    </section>
+        <div class="comp-slots-grid" id="comp-slots-container"></div>
 
-    <!-- =============================
-         4. BLOG ARTICLE VIEW (#blog-view)
-         ============================= -->
-    <section id="blog-view" class="view-hidden" style="border-bottom: none;">
-      <div class="container">
-        <div class="view-header-bar">
-          <div>
-            <span class="section-tag">Featured Blog &bull; Dec 2026</span>
-            <h2>Mastering Game Sense &amp; Map Control</h2>
-            <p class="section-sub">Spawn discipline, power positions, and rotation timing for consistent ranked play.</p>
-          </div>
-          <button type="button" class="btn btn-outline js-back-home">&larr; Back to Home</button>
+        <div class="comp-equip-actions">
+          <button type="button" class="comp-add-btn" data-action="add-weapon" id="comp-add-weapon-btn">Add Weapon</button>
+          <button type="button" class="comp-remove-weapon-btn" data-action="remove-last-weapon" id="comp-remove-weapon-btn">Remove Weapon</button>
         </div>
 
-        <article class="article-card">
-          <div>
-            <h3>1. Reading Spawn Anchors &amp; Flips</h3>
-            <p>
-              Spawns rarely flip at random. When your squad pushes past the enemy's hardpoint or objective anchor without
-              holding flank lanes, enemies will spawn behind your sightlines. Anchor one player near the safe side of the
-              lane to keep pressure predictable.
-            </p>
-          </div>
-          <div class="article-block">
-            <h3>2. Contesting Power Positions Early</h3>
-            <p>
-              Win the first 10 seconds of a round by claiming headglitches that cover two sightlines at once. Rotate 15 to
-              20 seconds before the next objective unlocks so you force opponents to push through pre-aimed angles.
-            </p>
-          </div>
-          <div class="article-block">
-            <h3>3. Minimap Discipline &amp; Trade Spacing</h3>
-            <p>
-              Glance at the minimap after every reload or slide-cancel. Pair up at trade distance—close enough to
-              refragger an eliminated teammate, far enough that a single tactical or spray cannot wipe both players.
-            </p>
-          </div>
-        </article>
-      </div>
-    </section>
+        <div class="comp-stage-divider" role="separator" aria-hidden="true"></div>
 
-    <!-- =============================
-         5. DESIGN METRICS VIEW (#metrics-view)
-         ============================= -->
-    <section id="metrics-view" class="view-hidden" style="border-bottom: none;">
-      <div class="container">
-        <div class="view-header-bar">
-          <div>
-            <span class="section-tag">System Specification</span>
-            <h2>Design Metrics &amp; Style Guide</h2>
-            <p class="section-sub">Color tokens, diagonal game gradients, corner radii, button sizing, and spacing metrics.</p>
-          </div>
-          <button type="button" class="btn btn-outline js-back-home">&larr; Back to Home</button>
+        <div class="comp-stage-header">
+          <h3>Stats Overview</h3>
         </div>
+        <div class="comp-sections-wrap" id="comp-sections-container"></div>
 
-        <div class="metrics-grid">
-          <div class="metrics-card full-width">
-            <h3>Color Palette — Dark Mode (Default)</h3>
-            <p class="metrics-desc">Deep dark blue surfaces paired with gray lines and light blue accents.</p>
-            <div class="swatch-grid">
-              <div class="swatch-item"><div class="swatch-color" style="background:#0b1120;"></div><div class="swatch-info"><code>--bg-base</code><span>#0b1120</span></div></div>
-              <div class="swatch-item"><div class="swatch-color" style="background:#0f172a;"></div><div class="swatch-info"><code>--bg-surface</code><span>#0f172a</span></div></div>
-              <div class="swatch-item"><div class="swatch-color" style="background:#131c31;"></div><div class="swatch-info"><code>--bg-panel</code><span>#131c31</span></div></div>
-              <div class="swatch-item"><div class="swatch-color" style="background:#334155;"></div><div class="swatch-info"><code>--border</code><span>#334155</span></div></div>
-              <div class="swatch-item"><div class="swatch-color" style="background:#f1f5f9;"></div><div class="swatch-info"><code>--text-primary</code><span>#f1f5f9</span></div></div>
-              <div class="swatch-item"><div class="swatch-color" style="background:#94a3b8;"></div><div class="swatch-info"><code>--text-muted</code><span>#94a3b8</span></div></div>
-              <div class="swatch-item"><div class="swatch-color" style="background:#38bdf8;"></div><div class="swatch-info"><code>--accent</code><span>#38bdf8</span></div></div>
-            </div>
-          </div>
-
-          <div class="metrics-card full-width">
-            <h3>Color Palette — Light Mode</h3>
-            <p class="metrics-desc">Crisp off-white cards with subtle `#f2f4f7` panels and deepened blue accents.</p>
-            <div class="swatch-grid">
-              <div class="swatch-item"><div class="swatch-color" style="background:#f8fafc;"></div><div class="swatch-info"><code>--bg-base</code><span>#f8fafc</span></div></div>
-              <div class="swatch-item"><div class="swatch-color" style="background:#ffffff;"></div><div class="swatch-info"><code>--bg-panel</code><span>#ffffff</span></div></div>
-              <div class="swatch-item"><div class="swatch-color" style="background:#f2f4f7;"></div><div class="swatch-info"><code>--controls-bg</code><span>#f2f4f7</span></div></div>
-              <div class="swatch-item"><div class="swatch-color" style="background:#cbd5e1;"></div><div class="swatch-info"><code>--border</code><span>#cbd5e1</span></div></div>
-              <div class="swatch-item"><div class="swatch-color" style="background:#0f172a;"></div><div class="swatch-info"><code>--text-primary</code><span>#0f172a</span></div></div>
-              <div class="swatch-item"><div class="swatch-color" style="background:#475569;"></div><div class="swatch-info"><code>--text-muted</code><span>#475569</span></div></div>
-              <div class="swatch-item"><div class="swatch-color" style="background:#0284c7;"></div><div class="swatch-info"><code>--accent</code><span>#0284c7</span></div></div>
-            </div>
-          </div>
-
-          <div class="metrics-card">
-            <h3>Game Header Gradient (135deg)</h3>
-            <p class="metrics-desc">Full-width diagonal banner gradient inside the Call of Duty: Mobile patch window.</p>
-            <div class="gradient-specimen theme-codm">Call of Duty: Mobile</div>
-          </div>
-
-          <div class="metrics-card">
-            <h3>Border Radius &amp; Specimens</h3>
-            <p class="metrics-desc">Sharp tactical corners kept strictly between 2px and 4px.</p>
-            <table class="metrics-table" style="margin-bottom:14px;">
-              <thead><tr><th>Token</th><th>Value</th><th>Demo</th></tr></thead>
-              <tbody>
-                <tr><td><code>--radius-sm</code></td><td><code>2px</code></td><td><span class="radius-demo" style="border-radius:2px;">2px</span></td></tr>
-                <tr><td><code>--radius-md</code></td><td><code>4px</code></td><td><span class="radius-demo" style="border-radius:4px;">4px</span></td></tr>
-              </tbody>
-            </table>
-            <div class="specimen-row">
-              <button type="button" class="btn btn-primary">Primary CTA</button>
-              <button type="button" class="btn btn-outline">Outline</button>
-              <button type="button" class="season-tag active">2026 &bull; S11</button>
-            </div>
-          </div>
-
-          <div class="metrics-card full-width">
-            <h3>Typography, Sizing &amp; Spacing</h3>
-            <table class="metrics-table">
-              <thead><tr><th>Property</th><th>Value</th><th>Usage</th></tr></thead>
-              <tbody>
-                <tr><td>Container max-width</td><td><code>1120px</code></td><td>Centered with <code>0 20px</code> side padding</td></tr>
-                <tr><td>Navbar height</td><td><code>60px</code></td><td>Sticky top header with blur backdrop</td></tr>
-                <tr><td>Navbar controls</td><td><code>28px</code></td><td>Compact theme toggle &amp; 28px hamburger button</td></tr>
-                <tr><td>Carousel gap</td><td><code>18px</code></td><td>Horizontal slide padding (<code>0 9px</code> per slide)</td></tr>
-                <tr><td>Hero grid cell</td><td><code>40px &times; 40px</code></td><td>Dark: <code>0.04</code> / Light: <code>0.045</code> opacity</td></tr>
-              </tbody>
-            </table>
-          </div>
+        <div class="comp-chat-footer">
+          <button type="button" class="btn btn-outline" data-action="download-chat">Download Entire Chat</button>
+          <div class="comp-feedback" id="comp-feedback" role="status" aria-live="polite"></div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer -->
   <footer>
     <div class="container footer-inner">
       <span>&copy; 2026 Tac Armory</span>
@@ -1795,29 +1365,16 @@
     </div>
   </footer>
 
-  <!-- Preview Modal -->
-  <div class="modal-backdrop" id="preview-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-box">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
-        <h3 id="modal-title" style="font-size:1.05rem;font-weight:700;color:var(--text-primary);">Tac Armory</h3>
-        <button type="button" class="btn btn-outline" id="modal-close" style="padding:4px 10px;font-size:0.78rem;">Close</button>
-      </div>
-      <p id="modal-message" style="font-size:0.9rem;color:var(--text-muted);"></p>
-      <button type="button" class="btn btn-primary" id="modal-ok">Got it</button>
-    </div>
-  </div>
-
   <script>
     document.addEventListener("DOMContentLoaded", () => {
-      // ================================
-      // 1. Theme Toggle (localStorage)
-      // ================================
+      // Theme
       const themeToggle = document.getElementById("theme-toggle");
       const themeIcon = document.getElementById("theme-icon");
       const themeLabel = document.getElementById("theme-label");
 
       function applyTheme(theme) {
         const isLight = theme === "light";
+        document.documentElement.toggleAttribute("data-theme", isLight);
         if (isLight) {
           document.documentElement.setAttribute("data-theme", "light");
         } else {
@@ -1825,16 +1382,12 @@
         }
         if (themeIcon) themeIcon.innerHTML = isLight ? "&#9728;" : "&#9790;";
         if (themeLabel) themeLabel.textContent = isLight ? "Light" : "Dark";
-        try {
-          localStorage.setItem("tac-armory-theme", isLight ? "light" : "dark");
-        } catch (_) {}
+        try { localStorage.setItem("tac-armory-theme", isLight ? "light" : "dark"); } catch (_) {}
       }
 
-      let initialTheme = "dark";
-      try {
-        initialTheme = localStorage.getItem("tac-armory-theme") || "dark";
-      } catch (_) {}
-      applyTheme(initialTheme);
+      let savedTheme = "dark";
+      try { savedTheme = localStorage.getItem("tac-armory-theme") || "dark"; } catch (_) {}
+      applyTheme(savedTheme);
 
       if (themeToggle) {
         themeToggle.addEventListener("click", () => {
@@ -1843,419 +1396,181 @@
         });
       }
 
-      // ================================
-      // 2. Hamburger Menu & Instant Views
-      // ================================
+      // Navigation & Drawer
       const menuToggle = document.getElementById("menu-toggle");
       const navLinks = document.getElementById("nav-links");
+      const views = {
+        home: document.getElementById("home-view"),
+        blog: document.getElementById("blog-view"),
+        patches: document.getElementById("patches-view"),
+        comparator: document.getElementById("comparator-view")
+      };
 
       function closeMenu() {
         if (navLinks) navLinks.classList.remove("open");
         if (menuToggle) menuToggle.setAttribute("aria-expanded", "false");
       }
 
-      if (menuToggle && navLinks) {
-        menuToggle.addEventListener("click", (e) => {
-          e.stopPropagation();
-          const isOpen = navLinks.classList.toggle("open");
-          menuToggle.setAttribute("aria-expanded", String(isOpen));
-        });
-
-        document.addEventListener("click", (e) => {
-          if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) {
-            closeMenu();
-          }
-        });
-      }
-
-      const views = {
-        home: document.getElementById("home-view"),
-        patches: document.getElementById("patches-view"),
-        comparator: document.getElementById("comparator-view"),
-        blog: document.getElementById("blog-view"),
-        metrics: document.getElementById("metrics-view")
-      };
-
-      function switchView(viewName, anchorId) {
-        const targetKey = views[viewName] ? viewName : "home";
+      function switchView(name) {
+        if (!views[name]) name = "home";
         Object.entries(views).forEach(([key, el]) => {
-          if (el) el.classList.toggle("view-hidden", key !== targetKey);
+          if (el) el.classList.toggle("view-hidden", key !== name);
         });
         closeMenu();
-
-        if (anchorId) {
-          const anchor = document.getElementById(anchorId);
-          if (anchor) {
-            anchor.scrollIntoView({ behavior: "auto", block: "start" });
-            return;
-          }
-        }
         window.scrollTo(0, 0);
       }
 
-      const bindClick = (id, handler) => {
-        const el = document.getElementById(id);
-        if (el) el.addEventListener("click", handler);
-      };
-
-      bindClick("nav-brand-home", (e) => { e.preventDefault(); switchView("home"); });
-      bindClick("nav-home-link", (e) => { e.preventDefault(); switchView("home"); });
-      bindClick("nav-blog-link", (e) => { e.preventDefault(); switchView("blog"); });
-      bindClick("nav-patches-link", (e) => { e.preventDefault(); switchView("patches"); });
-      bindClick("nav-comparator-link", (e) => { e.preventDefault(); switchView("comparator"); });
-      bindClick("nav-metrics-link", (e) => { e.preventDefault(); switchView("metrics"); });
-      bindClick("open-patches-btn", () => switchView("patches"));
-      bindClick("open-codm-comparator", () => switchView("comparator"));
-
-      bindClick("hero-open-comparator", () => switchView("comparator"));
-      bindClick("hero-latest-patches", (e) => {
-        e.preventDefault();
-        switchView("home", "patch-notes");
-      });
-
-      document.querySelectorAll(".js-back-home").forEach((btn) => {
-        btn.addEventListener("click", () => switchView("home"));
-      });
-
-      document.querySelectorAll(".js-open-blog").forEach((btn) => {
-        btn.addEventListener("click", () => switchView("blog"));
-      });
-
-      // ================================
-      // 3. Preview Modal Handlers
-      // ================================
-      const modal = document.getElementById("preview-modal");
-      const modalTitle = document.getElementById("modal-title");
-      const modalMessage = document.getElementById("modal-message");
-
-      function openPreviewModal(title, message) {
-        if (!modal) return;
-        if (modalTitle) modalTitle.textContent = title;
-        if (modalMessage) modalMessage.textContent = message;
-        modal.style.display = "flex";
-      }
-
-      function closePreviewModal() {
-        if (modal) modal.style.display = "none";
-      }
-
-      bindClick("modal-close", closePreviewModal);
-      bindClick("modal-ok", closePreviewModal);
-      if (modal) {
-        modal.addEventListener("click", (e) => {
-          if (e.target === modal) closePreviewModal();
+      if (menuToggle && navLinks) {
+        menuToggle.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const open = navLinks.classList.toggle("open");
+          menuToggle.setAttribute("aria-expanded", String(open));
+        });
+        document.addEventListener("click", (e) => {
+          if (!navLinks.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
         });
       }
-      document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape") {
-          closePreviewModal();
-          closeMenu();
+
+      document.addEventListener("click", (e) => {
+        const viewTrigger = e.target.closest("[data-view]");
+        if (viewTrigger) {
+          e.preventDefault();
+          switchView(viewTrigger.getAttribute("data-view"));
         }
       });
-      window.TacArmoryModal = { open: openPreviewModal, close: closePreviewModal };
 
-      // ================================
-      // 4. Infinite-Loop Swipeable Blog Carousel (5s Auto-Scroll)
-      // ================================
+      // Blog Carousel
       const viewport = document.getElementById("blog-viewport");
       const track = document.getElementById("blog-track");
       const dots = Array.from(document.querySelectorAll("#carousel-dots .carousel-dot"));
 
-      if (viewport && track) {
+      if (viewport && track && track.children.length > 1) {
         const realSlides = Array.from(track.children);
-        const slideCount = realSlides.length;
+        const count = realSlides.length;
+        const firstClone = realSlides[0].cloneNode(true);
+        const lastClone = realSlides[count - 1].cloneNode(true);
+        track.insertBefore(lastClone, realSlides[0]);
+        track.appendChild(firstClone);
 
-        if (slideCount > 1) {
-          const firstClone = realSlides[0].cloneNode(true);
-          const lastClone = realSlides[slideCount - 1].cloneNode(true);
-          firstClone.classList.add("is-clone");
-          lastClone.classList.add("is-clone");
-          firstClone.setAttribute("aria-hidden", "true");
-          lastClone.setAttribute("aria-hidden", "true");
-          track.insertBefore(lastClone, realSlides[0]);
-          track.appendChild(firstClone);
+        let pos = 1;
+        let dragging = false;
+        let startX = 0;
+        let delta = 0;
+        let timer = null;
 
-          track.querySelectorAll(".js-open-blog").forEach((btn) => {
-            btn.addEventListener("click", () => switchView("blog"));
-          });
+        const slideWidth = () => Math.max(240, viewport.clientWidth || 320);
+        const realIdx = (p) => ((p - 1) % count + count) % count;
 
-          let position = 1;
-          let startX = 0;
-          let currentDelta = 0;
-          let isDragging = false;
-          let isTransitioning = false;
-          let autoTimer = null;
-
-          function getSlideWidth() {
-            const w = viewport.clientWidth || (track.parentElement ? track.parentElement.clientWidth : 0);
-            return w > 0 ? w : 320;
-          }
-
-          function getRealIndex(pos) {
-            return ((pos - 1) % slideCount + slideCount) % slideCount;
-          }
-
-          function setTranslate(index, animate) {
-            track.classList.toggle("no-transition", !animate);
-            isTransitioning = Boolean(animate);
-            const slideWidth = getSlideWidth();
-            track.style.transform = `translate3d(-${index * slideWidth}px, 0, 0)`;
-          }
-
-          function updateDots() {
-            const realIndex = getRealIndex(position);
-            dots.forEach((dot, idx) => dot.classList.toggle("active", idx === realIndex));
-          }
-
-          function goToRealIndex(realIndex) {
-            position = realIndex + 1;
-            setTranslate(position, true);
-            updateDots();
-          }
-
-          function nextSlide() {
-            if (isDragging) return;
-            position += 1;
-            setTranslate(position, true);
-            updateDots();
-          }
-
-          function startAutoScroll() {
-            stopAutoScroll();
-            autoTimer = window.setInterval(nextSlide, 5000);
-          }
-
-          function stopAutoScroll() {
-            if (autoTimer !== null) {
-              window.clearInterval(autoTimer);
-              autoTimer = null;
-            }
-          }
-
-          function normalizeWrapIfNeeded() {
-            if (position <= 0) {
-              position = slideCount;
-              setTranslate(position, false);
-            } else if (position >= slideCount + 1) {
-              position = 1;
-              setTranslate(position, false);
-            }
-          }
-
-          setTranslate(position, false);
-          updateDots();
-          startAutoScroll();
-
-          window.addEventListener("resize", () => {
-            setTranslate(position, false);
-          });
-
-          track.addEventListener("transitionend", (e) => {
-            if (e.target !== track || e.propertyName !== "transform") return;
-            normalizeWrapIfNeeded();
-            isTransitioning = false;
-            updateDots();
-          });
-
-          window.setInterval(() => {
-            if (!isDragging && isTransitioning) {
-              normalizeWrapIfNeeded();
-              isTransitioning = false;
-              updateDots();
-            }
-          }, 550);
-
-          dots.forEach((dot) => {
-            dot.addEventListener("click", () => {
-              const idx = Number(dot.getAttribute("data-index")) || 0;
-              goToRealIndex(idx);
-              startAutoScroll();
-            });
-          });
-
-          function onPointerDown(clientX) {
-            if (isTransitioning) {
-              if (position === 0) position = slideCount;
-              if (position === slideCount + 1) position = 1;
-              setTranslate(position, false);
-            }
-            isDragging = true;
-            startX = clientX;
-            currentDelta = 0;
-            stopAutoScroll();
-            track.classList.add("no-transition");
-          }
-
-          function onPointerMove(clientX) {
-            if (!isDragging) return;
-            currentDelta = clientX - startX;
-            const width = viewport.clientWidth || 1;
-            const basePx = -(position * width);
-            track.style.transform = `translate3d(${basePx + currentDelta}px, 0, 0)`;
-          }
-
-          function onPointerUp() {
-            if (!isDragging) return;
-            isDragging = false;
-            const width = viewport.clientWidth || 300;
-            const threshold = width * 0.18;
-            if (currentDelta < -threshold) {
-              position += 1;
-            } else if (currentDelta > threshold) {
-              position -= 1;
-            }
-            setTranslate(position, true);
-            updateDots();
-            startAutoScroll();
-          }
-
-          viewport.addEventListener("touchstart", (e) => {
-            if (e.touches.length === 1) onPointerDown(e.touches[0].clientX);
-          }, { passive: true });
-          viewport.addEventListener("touchmove", (e) => {
-            if (e.touches.length === 1) onPointerMove(e.touches[0].clientX);
-          }, { passive: true });
-          viewport.addEventListener("touchend", onPointerUp);
-
-          viewport.addEventListener("mousedown", (e) => onPointerDown(e.clientX));
-          window.addEventListener("mousemove", (e) => onPointerMove(e.clientX));
-          window.addEventListener("mouseup", onPointerUp);
+        function setPos(p, animate) {
+          track.classList.toggle("no-transition", !animate);
+          track.style.transform = `translate3d(-${p * slideWidth()}px, 0, 0)`;
+          dots.forEach((d, i) => d.classList.toggle("active", i === realIdx(p)));
         }
+
+        function nextSlide() {
+          if (dragging) return;
+          pos += 1;
+          setPos(pos, true);
+        }
+
+        function startTimer() {
+          clearInterval(timer);
+          timer = setInterval(nextSlide, 5000);
+        }
+
+        setPos(pos, false);
+        startTimer();
+
+        window.addEventListener("resize", () => setPos(pos, false));
+
+        track.addEventListener("transitionend", (e) => {
+          if (e.target !== track) return;
+          if (pos <= 0) { pos = count; setPos(pos, false); }
+          else if (pos >= count + 1) { pos = 1; setPos(pos, false); }
+        });
+
+        dots.forEach((dot) => {
+          dot.addEventListener("click", () => {
+            pos = (Number(dot.getAttribute("data-index")) || 0) + 1;
+            setPos(pos, true);
+            startTimer();
+          });
+        });
+
+        function onDown(x) {
+          dragging = true;
+          startX = x;
+          delta = 0;
+          clearInterval(timer);
+          track.classList.add("no-transition");
+        }
+
+        function onMove(x) {
+          if (!dragging) return;
+          delta = x - startX;
+          track.style.transform = `translate3d(${-(pos * slideWidth()) + delta}px, 0, 0)`;
+        }
+
+        function onUp() {
+          if (!dragging) return;
+          dragging = false;
+          const threshold = slideWidth() * 0.18;
+          if (delta < -threshold) pos += 1;
+          else if (delta > threshold) pos -= 1;
+          setPos(pos, true);
+          startTimer();
+        }
+
+        viewport.addEventListener("touchstart", (e) => { if (e.touches.length === 1) onDown(e.touches[0].clientX); }, { passive: true });
+        viewport.addEventListener("touchmove", (e) => { if (e.touches.length === 1) onMove(e.touches[0].clientX); }, { passive: true });
+        viewport.addEventListener("touchend", onUp);
+        viewport.addEventListener("mousedown", (e) => onDown(e.clientX));
+        window.addEventListener("mousemove", (e) => onMove(e.clientX));
+        window.addEventListener("mouseup", onUp);
       }
 
-      // ================================
-      // 5. CODM Patch Notes Archive (CSV + Mode Scope)
-      // ================================
+      // CODM Patch Notes
       const SHEET_CSV_URL = "PASTE_YOUR_PUBLISHED_GOOGLE_SHEET_CSV_URL_HERE";
-
-      function normalizeModeKey(rawMode) {
-        const cleaned = String(rawMode || "").trim().toLowerCase();
-        if (!cleaned || cleaned === "all" || cleaned === "all modes" || cleaned === "both") return "ALL";
-        if (cleaned === "mp" || cleaned === "mp only" || cleaned === "multiplayer") return "MP";
-        if (cleaned === "br" || cleaned === "br only" || cleaned === "battle royale") return "BR";
-        if (cleaned === "dmz" || cleaned === "dmz only") return "DMZ";
-        return "ALL";
-      }
-
-      function formatModeBracket(rawMode) {
-        const key = normalizeModeKey(rawMode);
-        if (key === "MP") return "(MP only)";
-        if (key === "BR") return "(BR only)";
-        if (key === "DMZ") return "(DMZ only)";
-        return "";
-      }
-
-      const FALLBACK_CODM_PATCHES = [
+      const FALLBACK_PATCHES = [
         { year: "2026", season: "S11", weapon: "BP50", type: "NERF", mode: "MP", nerfText: "Reduced first damage range slightly and increased vertical recoil on extended mags." },
         { year: "2026", season: "S11", weapon: "DR-H", type: "ADJUST", mode: "ALL", buffMode: "MP", nerfMode: "ALL", buffText: "Improved upper-torso precision reward on OTM mag.", nerfText: "Rebalanced limb multipliers." },
         { year: "2026", season: "S10", weapon: "MG42", type: "NERF", mode: "BR", nerfText: "Lowered base mobility and increased ADS movement penalty." },
         { year: "2026", season: "S9", weapon: "Type 19", type: "BUFF", mode: "ALL", buffText: "Reduced bullet spread taper and improved mid-range consistency." },
-        { year: "2026", season: "S8", weapon: "CX-9", type: "BUFF", mode: "DMZ", buffText: "Boosted burst-mode fire interval and decreased reload time." },
-        { year: "2025", season: "S11", weapon: "HVK-30", type: "NERF", mode: "MP", nerfText: "Reduced Large Caliber Ammo headshot multiplier slightly." },
-        { year: "2025", season: "S10", weapon: "Fennec", type: "ADJUST", mode: "ALL", buffMode: "BR", nerfMode: "DMZ", buffText: "Tightened hip-fire cone at close range.", nerfText: "Lowered long-range damage." }
+        { year: "2026", season: "S8", weapon: "CX-9", type: "BUFF", mode: "DMZ", buffText: "Boosted burst-mode fire interval and decreased reload time." }
       ];
 
-      let CODM_PATCHES = FALLBACK_CODM_PATCHES.slice();
+      let CODM_PATCHES = FALLBACK_PATCHES.slice();
       const YEARS = ["ALL", "2026", "2025"];
       const SEASONS = ["ALL", "S11", "S10", "S9", "S8", "S7", "S6", "S5", "S4", "S3", "S2", "S1"];
       const MODES = ["ALL", "MP", "BR", "DMZ"];
       const patchFilter = { year: "ALL", season: "ALL", mode: "ALL" };
       const patchContainer = document.getElementById("codm-patch-window-container");
 
-      function parseCsvLine(line) {
-        const cells = [];
-        let current = "";
-        let inQuotes = false;
-        for (let i = 0; i < line.length; i += 1) {
-          const ch = line[i];
-          if (ch === '"') {
-            if (inQuotes && line[i + 1] === '"') {
-              current += '"';
-              i += 1;
-            } else {
-              inQuotes = !inQuotes;
-            }
-          } else if (ch === "," && !inQuotes) {
-            cells.push(current.trim());
-            current = "";
-          } else {
-            current += ch;
-          }
-        }
-        cells.push(current.trim());
-        return cells;
+      function normMode(m) {
+        const c = String(m || "").trim().toLowerCase();
+        if (c === "mp" || c === "mp only") return "MP";
+        if (c === "br" || c === "br only") return "BR";
+        if (c === "dmz" || c === "dmz only") return "DMZ";
+        return "ALL";
       }
 
-      function parsePatchCsv(csvText) {
-        const lines = csvText.split(/\r?\n/).filter((l) => l.trim().length > 0);
-        if (lines.length < 2) return [];
-        const headers = parseCsvLine(lines[0]).map((h) => h.toLowerCase());
-        const idx = (name) => headers.indexOf(name.toLowerCase());
-
-        return lines.slice(1).map((line) => {
-          const row = parseCsvLine(line);
-          const colE = row[4] || "";
-          const sharedMode = idx("mode") >= 0 ? row[idx("mode")] : colE;
-          const buffMode = idx("buffmode") >= 0 ? row[idx("buffmode")] : sharedMode;
-          const nerfMode = idx("nerfmode") >= 0 ? row[idx("nerfmode")] : sharedMode;
-          return {
-            year: row[idx("year")] || "2026",
-            season: row[idx("season")] || "S11",
-            weapon: row[idx("weapon")] || "",
-            type: (row[idx("type")] || "ADJUST").toUpperCase(),
-            mode: normalizeModeKey(sharedMode),
-            buffMode: normalizeModeKey(buffMode),
-            nerfMode: normalizeModeKey(nerfMode),
-            buffText: idx("bufftext") >= 0 ? row[idx("bufftext")] : "",
-            nerfText: idx("nerftext") >= 0 ? row[idx("nerftext")] : ""
-          };
-        }).filter((e) => e.weapon);
+      function modeLabel(m) {
+        const k = normMode(m);
+        return k === "ALL" ? "" : ` <span class="mode-tag">(${k} only)</span>`;
       }
 
-      function statusBadgeClass(type) {
-        if (type === "BUFF") return "status-buff";
-        if (type === "NERF") return "status-nerf";
-        return "status-adjust";
+      function badgeMeta(type) {
+        if (type === "BUFF") return { cls: "status-buff", arrow: "&#9650;" };
+        if (type === "NERF") return { cls: "status-nerf", arrow: "&#9660;" };
+        return { cls: "status-adjust", arrow: "&#8645;" };
       }
 
-      function statusArrow(type) {
-        if (type === "BUFF") return "&#9650;";
-        if (type === "NERF") return "&#9660;";
-        return "&#8645;";
-      }
-
-      function formatSummary(entry) {
-        const parts = [];
-        if (entry.buffText) {
-          const bBracket = formatModeBracket(entry.buffMode || entry.mode);
-          const bSuffix = bBracket ? ` <span class="mode-tag">${bBracket}</span>` : "";
-          parts.push(`<span class="change-line"><span class="arrow-buff" aria-hidden="true">&#9650;</span><span class="change-copy">${entry.buffText}${bSuffix}</span></span>`);
-        }
-        if (entry.nerfText) {
-          const nBracket = formatModeBracket(entry.nerfMode || entry.mode);
-          const nSuffix = nBracket ? ` <span class="mode-tag">${nBracket}</span>` : "";
-          parts.push(`<span class="change-line"><span class="arrow-nerf" aria-hidden="true">&#9660;</span><span class="change-copy">${entry.nerfText}${nSuffix}</span></span>`);
-        }
-        return parts.join('<span class="change-sep">&middot;</span>');
-      }
-
-      function matchesModeFilter(entry, selectedMode) {
-        if (selectedMode === "ALL") return true;
-        const modes = [
-          normalizeModeKey(entry.mode),
-          normalizeModeKey(entry.buffMode),
-          normalizeModeKey(entry.nerfMode)
-        ];
-        return modes.includes(selectedMode) || modes.includes("ALL");
-      }
-
-      function renderCodmPatches() {
+      function renderPatches() {
         if (!patchContainer) return;
-
         const filtered = CODM_PATCHES.filter((e) => {
           const yOk = patchFilter.year === "ALL" || e.year === patchFilter.year;
           const sOk = patchFilter.season === "ALL" || e.season === patchFilter.season;
-          const mOk = matchesModeFilter(e, patchFilter.mode);
+          const mOk = patchFilter.mode === "ALL" || normMode(e.mode) === patchFilter.mode || normMode(e.buffMode) === patchFilter.mode || normMode(e.nerfMode) === patchFilter.mode;
           return yOk && sOk && mOk;
         });
 
@@ -2270,218 +1585,624 @@
         });
 
         const isAll = patchFilter.year === "ALL" && patchFilter.season === "ALL" && patchFilter.mode === "ALL";
-        const rowsHtml = filtered.length
-          ? filtered.map((e) => `
-              <div class="patch-row">
-                <span class="patch-game">${e.year} &bull; ${e.season}</span>
-                <div class="patch-head">
-                  <span class="patch-weapon">${e.weapon}</span>
-                  <span class="status-badge ${statusBadgeClass(e.type)}">${e.type} <span class="status-arrow" aria-hidden="true">${statusArrow(e.type)}</span></span>
-                </div>
-                <span class="patch-summary">${formatSummary(e)}</span>
-              </div>
-            `).join("")
-          : `<div class="empty-state">No balance changes recorded for the selected filters.</div>`;
-
-        const modeLabels = {
-          ALL: "All Modes",
-          MP: "MP only",
-          BR: "BR only",
-          DMZ: "DMZ only"
-        };
+        const modeNames = { ALL: "All Modes", MP: "MP only", BR: "BR only", DMZ: "DMZ only" };
 
         patchContainer.innerHTML = `
           <div class="game-window">
-            <div class="window-header theme-codm">
-              <div class="window-title-group">
-                <h3>Call of Duty: Mobile</h3>
-              </div>
+            <div class="window-header">
+              <h3>Call of Duty: Mobile</h3>
               <span class="window-entry-count">${filtered.length} ${filtered.length === 1 ? "entry" : "entries"}</span>
             </div>
             <div class="window-controls">
               <div class="dropdown-row">
-                <label class="control-group">
-                  <span>Year</span>
-                  <select class="tactical-select" id="patch-year-select" aria-label="Filter by Year">
+                <label class="control-group"><span>Year</span>
+                  <select class="tactical-select" id="patch-year-select">
                     ${YEARS.map((y) => `<option value="${y}" ${patchFilter.year === y ? "selected" : ""}>${y === "ALL" ? "All Years" : y}</option>`).join("")}
                   </select>
                 </label>
-                <label class="control-group">
-                  <span>Season</span>
-                  <select class="tactical-select" id="patch-season-select" aria-label="Filter by Season">
+                <label class="control-group"><span>Season</span>
+                  <select class="tactical-select" id="patch-season-select">
                     ${SEASONS.map((s) => `<option value="${s}" ${patchFilter.season === s ? "selected" : ""}>${s === "ALL" ? "All Seasons" : s.replace("S", "Season ")}</option>`).join("")}
                   </select>
                 </label>
-                <label class="control-group">
-                  <span>Mode</span>
-                  <select class="tactical-select" id="patch-mode-select" aria-label="Filter by Mode">
-                    ${MODES.map((m) => `<option value="${m}" ${patchFilter.mode === m ? "selected" : ""}>${modeLabels[m] || m}</option>`).join("")}
+                <label class="control-group"><span>Mode</span>
+                  <select class="tactical-select" id="patch-mode-select">
+                    ${MODES.map((m) => `<option value="${m}" ${patchFilter.mode === m ? "selected" : ""}>${modeNames[m]}</option>`).join("")}
                   </select>
                 </label>
               </div>
               <div class="tag-slider-wrap">
                 <div class="tag-strip" id="codm-tag-strip">
                   <button type="button" class="season-tag ${isAll ? "active" : ""}" data-year="ALL" data-season="ALL">All</button>
-                  ${tags.map((t) => {
-                    const active = patchFilter.year === t.year && patchFilter.season === t.season;
-                    return `<button type="button" class="season-tag ${active ? "active" : ""}" data-year="${t.year}" data-season="${t.season}">${t.label}</button>`;
-                  }).join("")}
+                  ${tags.map((t) => `<button type="button" class="season-tag ${patchFilter.year === t.year && patchFilter.season === t.season ? "active" : ""}" data-year="${t.year}" data-season="${t.season}">${t.label}</button>`).join("")}
                 </div>
-                <div class="tag-scrollbar-track" aria-hidden="true">
-                  <div class="tag-scrollbar-thumb" id="codm-tag-thumb"></div>
-                </div>
+                <div class="tag-scrollbar-track"><div class="tag-scrollbar-thumb" id="codm-tag-thumb"></div></div>
               </div>
             </div>
-            <div class="patch-list">${rowsHtml}</div>
+            <div class="patch-list">
+              ${filtered.length ? filtered.map((e) => {
+                const bm = badgeMeta(e.type);
+                const lines = [];
+                if (e.buffText) lines.push(`<div class="change-line"><span class="arrow-buff">&#9650;</span><span>${e.buffText}${modeLabel(e.buffMode || e.mode)}</span></div>`);
+                if (e.nerfText) lines.push(`<div class="change-line"><span class="arrow-nerf">&#9660;</span><span>${e.nerfText}${modeLabel(e.nerfMode || e.mode)}</span></div>`);
+                return `
+                  <div class="patch-row">
+                    <span class="patch-game">${e.year} &bull; ${e.season}</span>
+                    <div class="patch-head">
+                      <span class="patch-weapon">${e.weapon}</span>
+                      <span class="status-badge ${bm.cls}">${e.type} ${bm.arrow}</span>
+                    </div>
+                    <div class="patch-summary">${lines.join("")}</div>
+                  </div>
+                `;
+              }).join("") : `<div style="padding:24px;text-align:center;color:var(--text-muted);">No balance changes match these filters.</div>`}
+            </div>
           </div>
         `;
 
-        const tagSliderWrap = patchContainer.querySelector(".tag-slider-wrap");
-        const tagStrip = document.getElementById("codm-tag-strip");
-        const tagThumb = document.getElementById("codm-tag-thumb");
-        if (tagSliderWrap && tagStrip && tagThumb) {
-          let hideTimer = null;
-
-          const showScrollbarTemporarily = () => {
-            tagSliderWrap.classList.add("is-scrolling");
-            if (hideTimer !== null) {
-              window.clearTimeout(hideTimer);
-            }
-            hideTimer = window.setTimeout(() => {
-              tagSliderWrap.classList.remove("is-scrolling");
-              hideTimer = null;
-            }, 900);
+        const wrap = patchContainer.querySelector(".tag-slider-wrap");
+        const strip = document.getElementById("codm-tag-strip");
+        const thumb = document.getElementById("codm-tag-thumb");
+        if (wrap && strip && thumb) {
+          let hideT = null;
+          const sync = () => {
+            const max = strip.scrollWidth - strip.clientWidth;
+            if (max <= 0) { thumb.style.width = "100%"; thumb.style.transform = "translateX(0%)"; return; }
+            const ratio = Math.max(0.2, Math.min(1, strip.clientWidth / strip.scrollWidth));
+            thumb.style.width = `${ratio * 100}%`;
+            const pct = (strip.scrollLeft / max) * (100 - ratio * 100);
+            thumb.style.transform = `translateX(${pct / ratio}%)`;
           };
-
-          const syncThumb = () => {
-            const maxScroll = tagStrip.scrollWidth - tagStrip.clientWidth;
-            if (maxScroll <= 0) {
-              tagThumb.style.width = "100%";
-              tagThumb.style.transform = "translateX(0%)";
-              return;
-            }
-            const ratio = Math.max(0.2, Math.min(1, tagStrip.clientWidth / tagStrip.scrollWidth));
-            const thumbWidthPct = ratio * 100;
-            const travelPct = (tagStrip.scrollLeft / maxScroll) * (100 - thumbWidthPct);
-            tagThumb.style.width = `${thumbWidthPct}%`;
-            tagThumb.style.transform = `translateX(${travelPct / (thumbWidthPct / 100)}%)`;
+          const bump = () => {
+            sync();
+            wrap.classList.add("is-scrolling");
+            clearTimeout(hideT);
+            hideT = setTimeout(() => wrap.classList.remove("is-scrolling"), 900);
           };
-
-          tagStrip.addEventListener("scroll", () => {
-            syncThumb();
-            showScrollbarTemporarily();
-          }, { passive: true });
-          tagStrip.addEventListener("touchstart", showScrollbarTemporarily, { passive: true });
-          tagStrip.addEventListener("touchmove", showScrollbarTemporarily, { passive: true });
-          tagStrip.addEventListener("wheel", showScrollbarTemporarily, { passive: true });
-          tagStrip.addEventListener("pointerdown", showScrollbarTemporarily);
-          window.addEventListener("resize", syncThumb);
-          requestAnimationFrame(syncThumb);
+          strip.addEventListener("scroll", bump, { passive: true });
+          strip.addEventListener("touchstart", bump, { passive: true });
+          requestAnimationFrame(sync);
         }
 
-        const yearSel = document.getElementById("patch-year-select");
-        const seasonSel = document.getElementById("patch-season-select");
-        const modeSel = document.getElementById("patch-mode-select");
-        if (yearSel) {
-          yearSel.addEventListener("change", (ev) => {
-            patchFilter.year = ev.target.value;
-            renderCodmPatches();
-          });
-        }
-        if (seasonSel) {
-          seasonSel.addEventListener("change", (ev) => {
-            patchFilter.season = ev.target.value;
-            renderCodmPatches();
-          });
-        }
-        if (modeSel) {
-          modeSel.addEventListener("change", (ev) => {
-            patchFilter.mode = ev.target.value;
-            renderCodmPatches();
-          });
-        }
+        const ys = document.getElementById("patch-year-select");
+        const ss = document.getElementById("patch-season-select");
+        const ms = document.getElementById("patch-mode-select");
+        if (ys) ys.addEventListener("change", (ev) => { patchFilter.year = ev.target.value; renderPatches(); });
+        if (ss) ss.addEventListener("change", (ev) => { patchFilter.season = ev.target.value; renderPatches(); });
+        if (ms) ms.addEventListener("change", (ev) => { patchFilter.mode = ev.target.value; renderPatches(); });
+
         patchContainer.querySelectorAll(".season-tag").forEach((btn) => {
           btn.addEventListener("click", () => {
             patchFilter.year = btn.getAttribute("data-year");
             patchFilter.season = btn.getAttribute("data-season");
-            renderCodmPatches();
+            renderPatches();
           });
         });
       }
 
-      async function loadCodmPatches() {
-        renderCodmPatches();
-        if (SHEET_CSV_URL && !SHEET_CSV_URL.startsWith("PASTE_")) {
-          try {
-            const sep = SHEET_CSV_URL.includes("?") ? "&" : "?";
-            const res = await fetch(`${SHEET_CSV_URL}${sep}t=${Date.now()}`);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const parsed = parsePatchCsv(await res.text());
-            if (parsed.length) {
-              CODM_PATCHES = parsed;
-              renderCodmPatches();
-            }
-          } catch (err) {
-            console.warn("Using fallback CODM patch notes:", err);
-          }
-        }
+      renderPatches();
+
+      if (SHEET_CSV_URL && !SHEET_CSV_URL.startsWith("PASTE_")) {
+        fetch(`${SHEET_CSV_URL}?t=${Date.now()}`).then((r) => r.ok ? r.text() : "").then((txt) => {
+          if (!txt) return;
+          const rows = txt.split(/\r?\n/).filter(Boolean);
+          if (rows.length < 2) return;
+          const parsed = rows.slice(1).map((line) => {
+            const c = line.split(",").map((x) => x.replace(/^"|"$/g, "").trim());
+            return { year: c[0] || "2026", season: c[1] || "S11", weapon: c[2] || "", type: (c[3] || "ADJUST").toUpperCase(), mode: normMode(c[4]), buffText: c[5] || "", nerfText: c[6] || "" };
+          }).filter((x) => x.weapon);
+          if (parsed.length) { CODM_PATCHES = parsed; renderPatches(); }
+        }).catch(() => {});
       }
 
-      loadCodmPatches();
+      // 4-Weapon Comparator
+      const MAX_WEAPONS = 4;
+      const MIN_WEAPONS = 1;
+      const MAX_ATTACHMENTS = 5;
+      const SLOT_COLORS = ["#38bdf8", "#f59e0b", "#a855f7", "#22c55e"];
+      const WEAPON_CLASSES = ["AR", "LMG", "Snipers", "SMG", "Shotguns", "Pistol", "Marksman"];
 
-      // ================================
-      // 6. CODM Weapon Comparator
-      // ================================
-      const WEAPONS = [
-        { id: "bp50", name: "BP50 (AR)", stats: { Damage: 64, "Fire Rate": 90, Accuracy: 68, Mobility: 82, Range: 58, Control: 65 } },
-        { id: "drh", name: "DR-H (AR)", stats: { Damage: 82, "Fire Rate": 58, Accuracy: 72, Mobility: 70, Range: 68, Control: 66 } },
-        { id: "type19", name: "Type 19 (AR)", stats: { Damage: 70, "Fire Rate": 74, Accuracy: 76, Mobility: 75, Range: 66, Control: 74 } },
-        { id: "mg42", name: "MG42 (LMG)", stats: { Damage: 60, "Fire Rate": 96, Accuracy: 64, Mobility: 52, Range: 78, Control: 70 } },
-        { id: "cx9", name: "CX-9 (SMG)", stats: { Damage: 62, "Fire Rate": 94, Accuracy: 60, Mobility: 92, Range: 44, Control: 62 } },
-        { id: "hvk30", name: "HVK-30 (AR)", stats: { Damage: 76, "Fire Rate": 71, Accuracy: 74, Mobility: 73, Range: 67, Control: 70 } },
-        { id: "fennec", name: "Fennec (SMG)", stats: { Damage: 58, "Fire Rate": 98, Accuracy: 54, Mobility: 95, Range: 40, Control: 52 } }
+      const ATTACHMENT_SLOTS = [
+        { key: "MUZZLE", label: "Muzzle", code: "A" },
+        { key: "BARREL", label: "Barrel", code: "B" },
+        { key: "STOCK", label: "Stock", code: "C" },
+        { key: "LASER", label: "Laser", code: "D" },
+        { key: "AMMO", label: "Ammo", code: "E" },
+        { key: "GRIP", label: "Grip", code: "F" },
+        { key: "UNDERBARREL", label: "Underbarrel", code: "G" }
       ];
 
-      const selA = document.getElementById("weapon-a-select");
-      const selB = document.getElementById("weapon-b-select");
-      const statsContainer = document.getElementById("comp-stats-container");
+      const ATTACHMENT_CATALOG = {
+        MUZZLE: [
+          { id: "", name: "None", deltas: {} },
+          { id: "tac-muzzle", name: "Tactical Muzzle", deltas: { Range: 3, Accuracy: 2 } },
+          { id: "tac-sup", name: "Tactical Suppressor", deltas: { Range: 4, Mobility: -1 } },
+          { id: "mono-sup", name: "Monolithic Suppressor", deltas: { Range: 10, Control: 2, Mobility: -5, adsMs: 28, bulletSpeed: 110 } },
+          { id: "owc-sup", name: "OWC Light Suppressor", deltas: { Range: 6, Mobility: -2, adsMs: 12, bulletSpeed: 55 } },
+          { id: "choke", name: "Choke", deltas: { Accuracy: 9, Range: 6, Mobility: -3 } }
+        ],
+        BARREL: [
+          { id: "", name: "None", deltas: {} },
+          { id: "mip-light", name: "MIP Light Barrel", deltas: { Mobility: 6, adsMs: -24, Range: -3 } },
+          { id: "rtc-light", name: "RTC Light Barrel", deltas: { Range: 8, Accuracy: 6, Mobility: -4, bulletSpeed: 80 } },
+          { id: "owc-ranger", name: "OWC Ranger", deltas: { Range: 12, Accuracy: 5, Mobility: -7, adsMs: 36, bulletSpeed: 140 } }
+        ],
+        STOCK: [
+          { id: "", name: "None", deltas: {} },
+          { id: "mip-strike", name: "MIP Strike Stock", deltas: { Control: 9, Accuracy: 5, Mobility: -6, adsMs: 20 } },
+          { id: "ykm-combat", name: "YKM Combat Stock", deltas: { Mobility: 5, adsMs: -26, Control: -3 } },
+          { id: "no-stock", name: "No Stock", deltas: { Mobility: 11, adsMs: -42, Control: -7 } }
+        ],
+        LASER: [
+          { id: "", name: "None", deltas: {} },
+          { id: "owc-laser", name: "OWC Laser Tactical", deltas: { Accuracy: 9, Mobility: 4, adsMs: -32 } },
+          { id: "mip-5mw", name: "MIP Laser 5mW", deltas: { Mobility: 6, Accuracy: 4 } }
+        ],
+        AMMO: [
+          { id: "", name: "None", deltas: {} },
+          { id: "ext-mag-a", name: "Extended Mag A", deltas: { mag: 12, Mobility: -4, adsMs: 14 } },
+          { id: "otm-mag", name: "OTM Mag", deltas: { Damage: 7, Range: 4, Control: -4 } }
+        ],
+        GRIP: [
+          { id: "", name: "None", deltas: {} },
+          { id: "stippled", name: "Stippled Grip Tape", deltas: { Mobility: 8, adsMs: -28, Control: -3 } },
+          { id: "granulated", name: "Granulated Grip Tape", deltas: { Accuracy: 10, Mobility: -3, Control: 2 } }
+        ],
+        UNDERBARREL: [
+          { id: "", name: "None", deltas: {} },
+          { id: "ranger-fg", name: "Ranger Foregrip", deltas: { Control: 8, Accuracy: 5, Mobility: -5, adsMs: 18 } },
+          { id: "operator-fg", name: "Operator Foregrip", deltas: { Control: 6, Mobility: -2, adsMs: 10 } }
+        ]
+      };
+
+      const WEAPONS = [
+        { id: "bp50", name: "BP50", category: "AR", stats: { Damage: 64, "Fire Rate": 90, Accuracy: 68, Mobility: 82, Control: 65, Range: 58, adsMs: 235, sprintToFireMs: 142, moveSpeed: 4.82, bulletSpeed: 760, mag: 30 }, mults: { head: 1.35, chest: 1.05, stomach: 1.0, uArm: 1.0, lArm: 0.95, legs: 0.85 } },
+        { id: "drh", name: "DR-H", category: "AR", stats: { Damage: 82, "Fire Rate": 58, Accuracy: 72, Mobility: 70, Control: 66, Range: 68, adsMs: 265, sprintToFireMs: 160, moveSpeed: 4.55, bulletSpeed: 720, mag: 25 }, mults: { head: 1.4, chest: 1.15, stomach: 1.0, uArm: 1.0, lArm: 0.92, legs: 0.82 } },
+        { id: "type19", name: "Type 19", category: "AR", stats: { Damage: 70, "Fire Rate": 74, Accuracy: 76, Mobility: 75, Control: 74, Range: 66, adsMs: 248, sprintToFireMs: 148, moveSpeed: 4.71, bulletSpeed: 790, mag: 30 }, mults: { head: 1.3, chest: 1.08, stomach: 1.0, uArm: 1.0, lArm: 0.95, legs: 0.86 } },
+        { id: "mg42", name: "MG42", category: "LMG", stats: { Damage: 60, "Fire Rate": 96, Accuracy: 64, Mobility: 52, Control: 70, Range: 78, adsMs: 340, sprintToFireMs: 215, moveSpeed: 4.18, bulletSpeed: 840, mag: 100 }, mults: { head: 1.25, chest: 1.04, stomach: 1.0, uArm: 0.98, lArm: 0.92, legs: 0.84 } },
+        { id: "cx9", name: "CX-9", category: "SMG", stats: { Damage: 62, "Fire Rate": 94, Accuracy: 60, Mobility: 92, Control: 62, Range: 44, adsMs: 198, sprintToFireMs: 118, moveSpeed: 5.12, bulletSpeed: 640, mag: 30 }, mults: { head: 1.28, chest: 1.02, stomach: 1.0, uArm: 1.0, lArm: 0.95, legs: 0.88 } },
+        { id: "dlq33", name: "DL Q33", category: "Snipers", stats: { Damage: 95, "Fire Rate": 28, Accuracy: 92, Mobility: 54, Control: 78, Range: 96, adsMs: 440, sprintToFireMs: 260, moveSpeed: 4.25, bulletSpeed: 960, mag: 6 }, mults: { head: 1.5, chest: 1.2, stomach: 1.1, uArm: 1.05, lArm: 0.95, legs: 0.9 } },
+        { id: "by15", name: "BY15", category: "Shotguns", stats: { Damage: 92, "Fire Rate": 38, Accuracy: 66, Mobility: 76, Control: 58, Range: 34, adsMs: 225, sprintToFireMs: 135, moveSpeed: 4.88, bulletSpeed: 540, mag: 8 }, mults: { head: 1.35, chest: 1.1, stomach: 1.0, uArm: 1.0, lArm: 0.95, legs: 0.88 } },
+        { id: "mw11", name: "MW11", category: "Pistol", stats: { Damage: 46, "Fire Rate": 72, Accuracy: 78, Mobility: 96, Control: 76, Range: 32, adsMs: 165, sprintToFireMs: 95, moveSpeed: 5.35, bulletSpeed: 580, mag: 15 }, mults: { head: 1.3, chest: 1.05, stomach: 1.0, uArm: 1.0, lArm: 0.96, legs: 0.9 } },
+        { id: "sks", name: "SKS", category: "Marksman", stats: { Damage: 86, "Fire Rate": 64, Accuracy: 84, Mobility: 68, Control: 72, Range: 82, adsMs: 280, sprintToFireMs: 175, moveSpeed: 4.58, bulletSpeed: 860, mag: 20 }, mults: { head: 1.45, chest: 1.15, stomach: 1.05, uArm: 1.0, lArm: 0.94, legs: 0.86 } }
+      ];
+
+      function emptySlot(weaponId) {
+        return { weaponId, attachments: { MUZZLE: "", BARREL: "", STOCK: "", LASER: "", AMMO: "", GRIP: "", UNDERBARREL: "" } };
+      }
+
+      const state = {
+        slots: [
+          { ...emptySlot("bp50"), attachments: { ...emptySlot("bp50").attachments, MUZZLE: "mono-sup", LASER: "owc-laser" } },
+          { ...emptySlot("drh"), attachments: { ...emptySlot("drh").attachments, BARREL: "rtc-light", GRIP: "granulated" } }
+        ]
+      };
+
+      const slotsEl = document.getElementById("comp-slots-container");
+      const pillsEl = document.getElementById("comp-active-pills");
+      const sectionsEl = document.getElementById("comp-sections-container");
+      const statusEl = document.getElementById("comp-status-text");
+      const topPlusBtn = document.getElementById("comp-top-plus-btn");
+      const addBtn = document.getElementById("comp-add-weapon-btn");
+      const remBtn = document.getElementById("comp-remove-weapon-btn");
+      const feedbackEl = document.getElementById("comp-feedback");
+
+      const setFeedback = (msg) => { if (feedbackEl) feedbackEl.textContent = msg || ""; };
+
+      function getEquipped(slot) {
+        const list = [];
+        ATTACHMENT_SLOTS.forEach((s) => {
+          const id = slot.attachments[s.key];
+          if (!id) return;
+          const cat = ATTACHMENT_CATALOG[s.key] || [];
+          const idx = cat.findIndex((a) => a.id === id);
+          if (idx > 0) list.push({ slotKey: s.key, slotLabel: s.label, code: `${s.code}${idx}`, ...cat[idx] });
+        });
+        return list;
+      }
+
+      function computeBuild(slot) {
+        const base = WEAPONS.find((w) => w.id === slot.weaponId) || WEAPONS[0];
+        const stats = { ...base.stats };
+        const equipped = getEquipped(slot);
+
+        equipped.forEach((att) => {
+          Object.entries(att.deltas || {}).forEach(([k, d]) => {
+            if (k === "adsMs") stats.adsMs = Math.max(120, Math.round(stats.adsMs + d));
+            else if (k === "bulletSpeed") stats.bulletSpeed = Math.max(300, Math.round(stats.bulletSpeed + d));
+            else if (k === "mag") stats.mag = Math.max(5, Math.round(stats.mag + d));
+            else if (typeof stats[k] === "number") stats[k] = Math.max(5, Math.min(100, Math.round(stats[k] + d)));
+          });
+        });
+
+        stats.sprintToFireMs = Math.max(70, Math.round(base.stats.sprintToFireMs + (stats.adsMs - base.stats.adsMs) * 0.45));
+        stats.moveSpeed = Number(Math.max(3.2, Math.min(6.2, base.stats.moveSpeed + (stats.Mobility - base.stats.Mobility) * 0.015)).toFixed(2));
+
+        const baseDmg = Math.round((stats.Damage / 100) * 44);
+        const bodyDamage = {
+          "Head & Neck": (baseDmg * base.mults.head).toFixed(1),
+          "Upper Chest": (baseDmg * base.mults.chest).toFixed(1),
+          "Stomach": (baseDmg * base.mults.stomach).toFixed(1),
+          "Upper Arm": (baseDmg * base.mults.uArm).toFixed(1),
+          "Lower Arm": (baseDmg * base.mults.lArm).toFixed(1),
+          "Legs": (baseDmg * base.mults.legs).toFixed(1)
+        };
+
+        return { base, stats, equipped, bodyDamage, loadoutCode: equipped.length ? equipped.map((e) => e.code).join("") : "BASE" };
+      }
+
+      function colorClass(vals, cur, lowerBetter) {
+        if (vals.length <= 1) return "val-neutral";
+        const nums = vals.map(Number);
+        const best = lowerBetter ? Math.min(...nums) : Math.max(...nums);
+        const worst = lowerBetter ? Math.max(...nums) : Math.min(...nums);
+        if (best === worst) return "val-neutral";
+        const n = Number(cur);
+        if (n === best) return "val-best";
+        if (n === worst) return "val-worst";
+        return "val-mid";
+      }
+
+      /**
+       * Computes dense rank (1st = best, 2nd, 3rd, 4th = worst) for a row of values.
+       * Respects lowerBetter (e.g., ADS Time, Sprint-to-Fire).
+       */
+      function getRankUnderlineClass(vals, cur, lowerBetter) {
+        if (!vals || vals.length <= 1) return "rank-u-none";
+        const nums = vals.map(Number);
+        const uniqueSorted = Array.from(new Set(nums)).sort((a, b) => (lowerBetter ? a - b : b - a));
+        if (uniqueSorted.length <= 1) return "rank-u-none";
+        const rankIndex = uniqueSorted.indexOf(Number(cur));
+        if (rankIndex === 0) return "rank-u-1";
+        if (rankIndex === 1) return "rank-u-2";
+        if (rankIndex === 2) return "rank-u-3";
+        return "rank-u-4";
+      }
+
+      function getRankUnderlineHex(vals, cur, lowerBetter) {
+        const cls = getRankUnderlineClass(vals, cur, lowerBetter);
+        if (cls === "rank-u-1") return "rgba(34, 197, 94, 0.8)";
+        if (cls === "rank-u-2") return "rgba(234, 179, 8, 0.8)";
+        if (cls === "rank-u-3") return "rgba(249, 115, 22, 0.8)";
+        if (cls === "rank-u-4") return "rgba(239, 68, 68, 0.8)";
+        return null;
+      }
+
+      function copyText(text) {
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+          return true;
+        } catch (_) { return false; }
+      }
+
+      function downloadSectionPng(sectionKey, builds) {
+        const maps = {
+          firepower: {
+            title: "Firepower & Range",
+            file: "tac-armory-firepower-range.png",
+            lower: () => false,
+            rows: [
+              { label: "Damage", key: "Damage", vals: builds.map((b) => b.stats.Damage) },
+              { label: "Fire Rate", key: "Fire Rate", vals: builds.map((b) => b.stats["Fire Rate"]) },
+              { label: "Accuracy", key: "Accuracy", vals: builds.map((b) => b.stats.Accuracy) },
+              { label: "Control", key: "Control", vals: builds.map((b) => b.stats.Control) },
+              { label: "Range", key: "Range", vals: builds.map((b) => b.stats.Range) },
+              { label: "Mag Size", key: "mag", vals: builds.map((b) => b.stats.mag) }
+            ]
+          },
+          damage: {
+            title: "Damage Multipliers",
+            file: "tac-armory-damage-multipliers.png",
+            lower: () => false,
+            rows: ["Head & Neck", "Upper Chest", "Stomach", "Upper Arm", "Lower Arm", "Legs"].map((p) => ({
+              label: p, key: p, vals: builds.map((b) => b.bodyDamage[p])
+            }))
+          },
+          mobility: {
+            title: "Mobility & Handling",
+            file: "tac-armory-mobility-handling.png",
+            lower: (k) => k === "adsMs" || k === "sprintToFireMs",
+            rows: [
+              { label: "Mobility", key: "Mobility", vals: builds.map((b) => b.stats.Mobility) },
+              { label: "ADS Time (ms)", key: "adsMs", vals: builds.map((b) => b.stats.adsMs) },
+              { label: "Sprint-to-Fire (ms)", key: "sprintToFireMs", vals: builds.map((b) => b.stats.sprintToFireMs) },
+              { label: "Move Speed (m/s)", key: "moveSpeed", vals: builds.map((b) => b.stats.moveSpeed) },
+              { label: "Bullet Speed (m/s)", key: "bulletSpeed", vals: builds.map((b) => b.stats.bulletSpeed) }
+            ]
+          }
+        };
+
+        const cfg = maps[sectionKey] || maps.firepower;
+        const canvas = document.createElement("canvas");
+        canvas.width = 960;
+        canvas.height = 160 + cfg.rows.length * 42;
+        const ctx = canvas.getContext("2d");
+        if (!ctx) return;
+
+        const isLight = document.documentElement.getAttribute("data-theme") === "light";
+        ctx.fillStyle = isLight ? "#f8fafc" : "#0b1120";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+        ctx.fillStyle = "#facc15";
+        ctx.fillRect(28, 24, canvas.width - 56, 46);
+        ctx.fillStyle = "#0f172a";
+        ctx.font = "800 18px Inter, system-ui, sans-serif";
+        ctx.fillText(`TAC ARMORY — ${cfg.title.toUpperCase()}`, 44, 53);
+
+        ctx.fillStyle = isLight ? "#ffffff" : "#131c31";
+        ctx.fillRect(28, 84, canvas.width - 56, canvas.height - 110);
+
+        const colStart = 250;
+        const colStep = (canvas.width - 290) / Math.max(1, builds.length);
+        builds.forEach((b, i) => {
+          ctx.fillStyle = b.color;
+          ctx.font = "700 14px Inter, system-ui, sans-serif";
+          ctx.fillText(`${b.base.name} - ${b.loadoutCode}`, colStart + i * colStep, 116);
+        });
+
+        cfg.rows.forEach((row, r) => {
+          const y = 154 + r * 38;
+          ctx.fillStyle = isLight ? "#334155" : "#cbd5e1";
+          ctx.font = "700 14px Inter, system-ui, sans-serif";
+          ctx.fillText(row.label, 48, y);
+
+          const nums = row.vals.map(Number);
+          const best = cfg.lower(row.key) ? Math.min(...nums) : Math.max(...nums);
+          const worst = cfg.lower(row.key) ? Math.max(...nums) : Math.min(...nums);
+
+          row.vals.forEach((v, i) => {
+            const n = Number(v);
+            const weaponColor = (builds[i] && builds[i].color) || (isLight ? "#0f172a" : "#f1f5f9");
+            const underlineHex = getRankUnderlineHex(row.vals, n, cfg.lower(row.key));
+            const x = colStart + i * colStep;
+
+            ctx.fillStyle = weaponColor;
+            ctx.font = "800 14px Inter, system-ui, sans-serif";
+            const textStr = String(v);
+            ctx.fillText(textStr, x, y);
+
+            if (underlineHex) {
+              const textW = ctx.measureText(textStr).width;
+              ctx.save();
+              ctx.strokeStyle = underlineHex;
+              ctx.lineWidth = 2;
+              ctx.beginPath();
+              ctx.moveTo(x, y + 3);
+              ctx.lineTo(x + textW, y + 3);
+              ctx.stroke();
+              ctx.restore();
+            }
+          });
+        });
+
+        const a = document.createElement("a");
+        a.download = cfg.file;
+        a.href = canvas.toDataURL("image/png");
+        a.click();
+        setFeedback(`Saved ${cfg.file}`);
+      }
 
       function renderComparator() {
-        if (!selA || !selB || !statsContainer) return;
-        const wA = WEAPONS.find((w) => w.id === selA.value) || WEAPONS[0];
-        const wB = WEAPONS.find((w) => w.id === selB.value) || WEAPONS[1];
-        const statNames = Object.keys(wA.stats);
+        if (!slotsEl || !pillsEl || !sectionsEl) return;
 
-        statsContainer.innerHTML = statNames.map((name) => {
-          const vA = wA.stats[name];
-          const vB = wB.stats[name];
+        const builds = state.slots.map((slot, idx) => ({
+          slot, idx, color: SLOT_COLORS[idx % SLOT_COLORS.length], ...computeBuild(slot)
+        }));
+
+        const totalAtts = builds.reduce((s, b) => s + b.equipped.length, 0);
+        const canRemove = builds.length > MIN_WEAPONS;
+        const canAdd = builds.length < MAX_WEAPONS;
+
+        if (statusEl) statusEl.textContent = `${builds.length}/${MAX_WEAPONS} weapons active • ${totalAtts} attachments`;
+        if (topPlusBtn) topPlusBtn.disabled = !canAdd;
+        if (addBtn) addBtn.disabled = !canAdd;
+        if (remBtn) remBtn.disabled = !canRemove;
+
+        pillsEl.innerHTML = builds.map((b) => `
+          <span class="comp-pill">
+            <span class="comp-pill-dot" style="background:${b.color};"></span>
+            ${b.base.name} - ${b.loadoutCode}
+            <button type="button" class="comp-pill-x" data-action="remove-slot" data-slot="${b.idx}" ${canRemove ? "" : "disabled"} aria-label="Remove ${b.base.name}">&times;</button>
+          </span>
+        `).join("");
+
+        slotsEl.innerHTML = builds.map((b) => {
+          const classOpts = WEAPON_CLASSES.map((c) => `<option value="${c}" ${b.base.category === c ? "selected" : ""}>${c}</option>`).join("");
+          const classWeapons = WEAPONS.filter((w) => w.category === b.base.category);
+          const weaponOpts = classWeapons.map((w) => `<option value="${w.id}" ${w.id === b.base.id ? "selected" : ""}>${w.name}</option>`).join("");
+
+          const attRows = ATTACHMENT_SLOTS.map((s) => {
+            const curId = b.slot.attachments[s.key] || "";
+            const cat = ATTACHMENT_CATALOG[s.key] || [];
+            const opts = cat.map((a, i) => {
+              const codePrefix = i > 0 ? `${s.code}${i} — ` : "";
+              return `<option value="${a.id}" ${a.id === curId ? "selected" : ""}>${codePrefix}${a.name}</option>`;
+            }).join("");
+            return `
+              <div class="att-row">
+                <span class="att-slot-label">${s.label}</span>
+                <select class="att-select ${curId ? "is-equipped" : ""}" data-slot="${b.idx}" data-att-slot="${s.key}">${opts}</select>
+              </div>
+            `;
+          }).join("");
+
           return `
-            <div class="stat-row">
-              <div class="stat-header">
-                <span class="stat-val-a">${vA}</span>
-                <span class="stat-name">${name}</span>
-                <span class="stat-val-b">${vB}</span>
-              </div>
-              <div class="stat-bars">
-                <div class="bar-track" style="display:flex; justify-content:flex-end;">
-                  <div class="bar-fill-a" style="width:${vA}%;"></div>
-                </div>
-                <div class="bar-track">
-                  <div class="bar-fill-b" style="width:${vB}%;"></div>
+            <article class="comp-slot-card" data-slot="${b.idx}">
+              <div class="comp-slot-top-bar">
+                <span class="comp-slot-tag">${b.base.name}</span>
+                <div class="comp-slot-meta-right">
+                  <span class="comp-slot-count">${b.equipped.length}/${MAX_ATTACHMENTS} att</span>
+                  <button type="button" class="comp-slot-minus-btn" data-action="remove-slot" data-slot="${b.idx}" ${canRemove ? "" : "disabled"} aria-label="Remove slot">&minus;</button>
                 </div>
               </div>
-            </div>
+              <div class="comp-weapon-pickers">
+                <select class="tactical-select comp-class-select" data-slot="${b.idx}">${classOpts}</select>
+                <select class="tactical-select comp-weapon-select" data-slot="${b.idx}">${weaponOpts}</select>
+              </div>
+              <div class="comp-attachments-list">${attRows}</div>
+              <div class="comp-code-box">
+                <span class="comp-code-value">Code: ${b.loadoutCode}</span>
+                <button type="button" class="comp-copy-btn" data-action="copy-code" data-code="${b.loadoutCode}">Copy Code</button>
+              </div>
+            </article>
           `;
         }).join("");
+
+        const saveIcon = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>`;
+
+        const renderTable = (rows, lowerFn) => `
+          <table class="stat-table">
+            <thead><tr><th>Stat</th>${builds.map((b) => `<th style="color:${b.color};">${b.base.name}</th>`).join("")}</tr></thead>
+            <tbody>
+              ${rows.map((r) => `
+                <tr>
+                  <td>${r.label}</td>
+                  ${r.vals.map((v, i) => {
+                    const bColor = (builds[i] && builds[i].color) || "var(--text-primary)";
+                    const uClass = getRankUnderlineClass(r.vals, v, lowerFn(r.key));
+                    return `<td class="stat-val-cell ${uClass}" style="color:${bColor};">${v}</td>`;
+                  }).join("")}
+                </tr>
+              `).join("")}
+            </tbody>
+          </table>
+        `;
+
+        const firepowerRows = [
+          { key: "Damage", label: "Damage", vals: builds.map((b) => b.stats.Damage) },
+          { key: "Fire Rate", label: "Fire Rate", vals: builds.map((b) => b.stats["Fire Rate"]) },
+          { key: "Accuracy", label: "Accuracy", vals: builds.map((b) => b.stats.Accuracy) },
+          { key: "Control", label: "Control", vals: builds.map((b) => b.stats.Control) },
+          { key: "Range", label: "Range", vals: builds.map((b) => b.stats.Range) },
+          { key: "mag", label: "Mag Size", vals: builds.map((b) => b.stats.mag) }
+        ];
+
+        const damageRows = ["Head & Neck", "Upper Chest", "Stomach", "Upper Arm", "Lower Arm", "Legs"].map((part) => ({
+          key: part, label: part, vals: builds.map((b) => b.bodyDamage[part])
+        }));
+
+        const mobilityRows = [
+          { key: "Mobility", label: "Mobility", vals: builds.map((b) => b.stats.Mobility) },
+          { key: "adsMs", label: "ADS Time (ms)", vals: builds.map((b) => b.stats.adsMs) },
+          { key: "sprintToFireMs", label: "Sprint-to-Fire (ms)", vals: builds.map((b) => b.stats.sprintToFireMs) },
+          { key: "moveSpeed", label: "Move Speed (m/s)", vals: builds.map((b) => b.stats.moveSpeed) },
+          { key: "bulletSpeed", label: "Bullet Speed (m/s)", vals: builds.map((b) => b.stats.bulletSpeed) }
+        ];
+
+        sectionsEl.innerHTML = `
+          <div class="comp-section-card">
+            <div class="comp-section-head"><h3>Firepower &amp; Range</h3><button type="button" class="comp-save-btn" data-action="save-section" data-section="firepower" title="Save PNG">${saveIcon}</button></div>
+            ${renderTable(firepowerRows, () => false)}
+          </div>
+          <div class="comp-section-card">
+            <div class="comp-section-head"><h3>Damage Multipliers</h3><button type="button" class="comp-save-btn" data-action="save-section" data-section="damage" title="Save PNG">${saveIcon}</button></div>
+            ${renderTable(damageRows, () => false)}
+          </div>
+          <div class="comp-section-card" style="grid-column:1 / -1;">
+            <div class="comp-section-head"><h3>Mobility &amp; Handling</h3><button type="button" class="comp-save-btn" data-action="save-section" data-section="mobility" title="Save PNG">${saveIcon}</button></div>
+            ${renderTable(mobilityRows, (k) => k === "adsMs" || k === "sprintToFireMs")}
+          </div>
+        `;
+
+        // Delegated listeners for comparator controls
+        slotsEl.querySelectorAll(".comp-class-select").forEach((sel) => {
+          sel.addEventListener("change", (ev) => {
+            const idx = Number(ev.target.getAttribute("data-slot"));
+            const cat = ev.target.value;
+            const first = WEAPONS.find((w) => w.category === cat) || WEAPONS[0];
+            state.slots[idx] = emptySlot(first.id);
+            setFeedback("");
+            renderComparator();
+          });
+        });
+
+        slotsEl.querySelectorAll(".comp-weapon-select").forEach((sel) => {
+          sel.addEventListener("change", (ev) => {
+            const idx = Number(ev.target.getAttribute("data-slot"));
+            state.slots[idx] = emptySlot(ev.target.value);
+            setFeedback("");
+            renderComparator();
+          });
+        });
+
+        slotsEl.querySelectorAll(".att-select").forEach((sel) => {
+          sel.addEventListener("change", (ev) => {
+            const idx = Number(ev.target.getAttribute("data-slot"));
+            const key = ev.target.getAttribute("data-att-slot");
+            const slot = state.slots[idx];
+            if (!slot || !key) return;
+            const prev = slot.attachments[key] || "";
+            const next = ev.target.value;
+            if (!prev && next && getEquipped(slot).length >= MAX_ATTACHMENTS) {
+              ev.target.value = prev;
+              setFeedback(`Maximum ${MAX_ATTACHMENTS} attachments allowed per weapon.`);
+              return;
+            }
+            slot.attachments[key] = next;
+            setFeedback("");
+            renderComparator();
+          });
+        });
       }
 
-      if (selA && selB) {
-        selA.innerHTML = WEAPONS.map((w, i) => `<option value="${w.id}" ${i === 0 ? "selected" : ""}>${w.name}</option>`).join("");
-        selB.innerHTML = WEAPONS.map((w, i) => `<option value="${w.id}" ${i === 1 ? "selected" : ""}>${w.name}</option>`).join("");
-        selA.addEventListener("change", renderComparator);
-        selB.addEventListener("change", renderComparator);
-        renderComparator();
-      }
+      document.addEventListener("click", (e) => {
+        const actEl = e.target.closest("[data-action]");
+        if (!actEl) return;
+        const action = actEl.getAttribute("data-action");
+
+        if (action === "add-weapon") {
+          if (state.slots.length >= MAX_WEAPONS) return;
+          const used = new Set(state.slots.map((s) => s.weaponId));
+          const next = WEAPONS.find((w) => !used.has(w.id)) || WEAPONS[0];
+          state.slots.push(emptySlot(next.id));
+          setFeedback("");
+          renderComparator();
+        } else if (action === "remove-last-weapon") {
+          if (state.slots.length <= MIN_WEAPONS) return;
+          state.slots.pop();
+          setFeedback("");
+          renderComparator();
+        } else if (action === "remove-slot") {
+          if (state.slots.length <= MIN_WEAPONS) return;
+          const idx = Number(actEl.getAttribute("data-slot"));
+          state.slots.splice(idx, 1);
+          setFeedback("");
+          renderComparator();
+        } else if (action === "copy-code") {
+          const code = actEl.getAttribute("data-code") || "";
+          copyText(code);
+          setFeedback(`Copied code: ${code}`);
+        } else if (action === "save-section") {
+          const builds = state.slots.map((slot, idx) => ({ slot, idx, color: SLOT_COLORS[idx % SLOT_COLORS.length], ...computeBuild(slot) }));
+          downloadSectionPng(actEl.getAttribute("data-section") || "firepower", builds);
+        } else if (action === "download-chat") {
+          const builds = state.slots.map((slot, idx) => ({ slot, idx, color: SLOT_COLORS[idx % SLOT_COLORS.length], ...computeBuild(slot) }));
+          const lines = ["# Tac Armory — Comparator Export", `Active: ${builds.length}/${MAX_WEAPONS}`, ""];
+          builds.forEach((b) => {
+            lines.push(`## ${b.base.name} - ${b.loadoutCode} (${b.base.category})`);
+            b.equipped.forEach((eq) => lines.push(`- ${eq.code} ${eq.slotLabel}: ${eq.name}`));
+            lines.push(`- DMG ${b.stats.Damage} | FR ${b.stats["Fire Rate"]} | ACC ${b.stats.Accuracy} | CTRL ${b.stats.Control} | RNG ${b.stats.Range} | ADS ${b.stats.adsMs}ms`);
+            lines.push("");
+          });
+          const blob = new Blob([lines.join("\n")], { type: "text/markdown;charset=utf-8" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "tac-armory-chat-export.md";
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          setFeedback("Downloaded tac-armory-chat-export.md");
+        }
+      });
+
+      renderComparator();
     });
   </script>
 </body>
