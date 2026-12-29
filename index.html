@@ -344,14 +344,35 @@
     }
 
     .legend-note {
-      font-size: 0.78rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 10px;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
-    .legend-note strong {
-      color: var(--text-primary);
-      font-weight: 600;
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+
+    .legend-buff {
+      color: var(--buff);
+      font-weight: 700;
+    }
+
+    .legend-nerf {
+      color: var(--nerf);
+      font-weight: 700;
+    }
+
+    .legend-adjust {
+      color: var(--adjust);
+      font-weight: 700;
     }
 
     .view-header-bar {
@@ -501,10 +522,37 @@
       width: 100%;
     }
 
+    .change-line {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .change-sep {
+      color: var(--text-muted);
+      margin: 0 6px;
+    }
+
+    .arrow-buff {
+      color: var(--buff);
+      font-weight: 700;
+    }
+
+    .arrow-nerf {
+      color: var(--nerf);
+      font-weight: 700;
+    }
+
+    .arrow-adjust {
+      color: var(--adjust);
+      font-weight: 700;
+    }
+
     .status-badge {
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 4px;
       font-size: 0.68rem;
       font-weight: 700;
       letter-spacing: 0.06em;
@@ -531,6 +579,11 @@
       color: var(--adjust);
       background: var(--adjust-bg);
       border-color: var(--adjust-border);
+    }
+
+    .status-arrow {
+      font-size: 0.62rem;
+      line-height: 1;
     }
 
     /* ================================
@@ -564,7 +617,9 @@
     }
 
     .game-thumb {
-      height: 112px;
+      position: relative;
+      overflow: hidden;
+      height: 148px;
       width: 100%;
       display: flex;
       align-items: center;
@@ -577,24 +632,11 @@
       background-size: 20px 20px;
     }
 
-    .thumb-code {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 18px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      border-radius: var(--radius-sm);
-      background-color: #0b1120;
-      color: #f1f5f9;
-      border: 1px solid #334155;
-    }
-
-    [data-theme="light"] .thumb-code {
-      background-color: #ffffff;
-      color: #0f172a;
-      border-color: #cbd5e1;
+    .game-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     .game-body {
@@ -1242,7 +1284,13 @@
             <div>
               <span class="section-tag">Meta Watch</span>
               <h2>Weapon Buffs, Nerfs &amp; Patch Notes</h2>
-              <p class="legend-note"><strong>BUFF</strong> = Improved &middot; <strong>NERF</strong> = Reduced &middot; <strong>ADJUST</strong> = Both Buff &amp; Nerf</p>
+              <p class="legend-note">
+                <span class="legend-item"><strong class="legend-buff">BUFF &#9650;</strong> = Improved</span>
+                <span aria-hidden="true">&middot;</span>
+                <span class="legend-item"><strong class="legend-nerf">NERF &#9660;</strong> = Reduced</span>
+                <span aria-hidden="true">&middot;</span>
+                <span class="legend-item"><strong class="legend-adjust">ADJUST &#8645;</strong> = Both Buff &amp; Nerf</span>
+              </p>
             </div>
             <button type="button" class="btn btn-primary" id="open-patches-btn">Explore All Nerfs &amp; Buffs &rarr;</button>
           </div>
@@ -1252,33 +1300,33 @@
               <span class="patch-game">COD: Mobile</span>
               <div class="patch-head">
                 <span class="patch-weapon">BP50</span>
-                <span class="status-badge status-nerf">NERF</span>
+                <span class="status-badge status-nerf">NERF <span class="status-arrow" aria-hidden="true">&#9660;</span></span>
               </div>
-              <span class="patch-summary">Reduced first damage range slightly and increased vertical recoil on extended mags.</span>
+              <span class="patch-summary"><span class="change-line"><span class="arrow-nerf" aria-hidden="true">&#9660;</span><span>Reduced first damage range slightly and increased vertical recoil on extended mags.</span></span></span>
             </div>
             <div class="patch-row">
               <span class="patch-game">Delta Force</span>
               <div class="patch-head">
                 <span class="patch-weapon">M4A1 Carbine</span>
-                <span class="status-badge status-buff">BUFF</span>
+                <span class="status-badge status-buff">BUFF <span class="status-arrow" aria-hidden="true">&#9650;</span></span>
               </div>
-              <span class="patch-summary">Improved ADS stability and mid-range limb multiplier for more reliable TTK.</span>
+              <span class="patch-summary"><span class="change-line"><span class="arrow-buff" aria-hidden="true">&#9650;</span><span>Improved ADS stability and mid-range limb multiplier for more reliable TTK.</span></span></span>
             </div>
             <div class="patch-row">
               <span class="patch-game">Modern Warfare</span>
               <div class="patch-head">
                 <span class="patch-weapon">Kastov-762</span>
-                <span class="status-badge status-adjust">ADJUST</span>
+                <span class="status-badge status-adjust">ADJUST <span class="status-arrow" aria-hidden="true">&#8645;</span></span>
               </div>
-              <span class="patch-summary">Tightened hip-fire spread while slightly increasing sprint-to-fire time.</span>
+              <span class="patch-summary"><span class="change-line"><span class="arrow-buff" aria-hidden="true">&#9650;</span><span>Tightened hip-fire spread</span></span><span class="change-sep">&middot;</span><span class="change-line"><span class="arrow-nerf" aria-hidden="true">&#9660;</span><span>slightly increased sprint-to-fire time.</span></span></span>
             </div>
             <div class="patch-row">
               <span class="patch-game">Bloodstrike</span>
               <div class="patch-head">
                 <span class="patch-weapon">KAG-6</span>
-                <span class="status-badge status-buff">BUFF</span>
+                <span class="status-badge status-buff">BUFF <span class="status-arrow" aria-hidden="true">&#9650;</span></span>
               </div>
-              <span class="patch-summary">Boosted bullet velocity by 8% and smoothed out horizontal recoil pattern.</span>
+              <span class="patch-summary"><span class="change-line"><span class="arrow-buff" aria-hidden="true">&#9650;</span><span>Boosted bullet velocity by 8% and smoothed out horizontal recoil pattern.</span></span></span>
             </div>
           </div>
         </div>
@@ -1298,7 +1346,7 @@
           <div class="games-grid">
             <button type="button" class="game-card" data-game="Bloodstrike" data-code="BS">
               <div class="game-thumb">
-                <span class="thumb-code">BS</span>
+                <img src="1000634564.jpg" alt="Bloodstrike weapon class comparator cover" loading="lazy" decoding="async" />
               </div>
               <div class="game-body">
                 <h3>Bloodstrike</h3>
@@ -1308,7 +1356,7 @@
 
             <button type="button" class="game-card" data-game="Call of Duty: Mobile" data-code="CODM">
               <div class="game-thumb">
-                <span class="thumb-code">CODM</span>
+                <img src="1000634563.jpg" alt="Call of Duty: Mobile weapon class comparator cover" loading="lazy" decoding="async" />
               </div>
               <div class="game-body">
                 <h3>Call of Duty: Mobile</h3>
@@ -1316,19 +1364,19 @@
               </div>
             </button>
 
-            <button type="button" class="game-card" data-game="Call of Duty: Modern Warfare" data-code="MW">
+            <button type="button" class="game-card" data-game="Call of Duty: Modern Warfare 4" data-code="MW4">
               <div class="game-thumb">
-                <span class="thumb-code">MW</span>
+                <img src="1000634565.jpg" alt="Modern Warfare 4 weapon class comparator cover" loading="lazy" decoding="async" />
               </div>
               <div class="game-body">
-                <h3>Modern Warfare</h3>
+                <h3>Modern Warfare 4</h3>
                 <span>Open Comparator &rarr;</span>
               </div>
             </button>
 
             <button type="button" class="game-card" data-game="Delta Force" data-code="DF">
               <div class="game-thumb">
-                <span class="thumb-code">DF</span>
+                <img src="1000634566.jpg" alt="Delta Force weapon class comparator cover" loading="lazy" decoding="async" />
               </div>
               <div class="game-body">
                 <h3>Delta Force</h3>
@@ -1364,7 +1412,7 @@
                 <h3>Sensitivity &amp; FOV Converter</h3>
                 <span class="slot-badge">PLANNED</span>
               </div>
-              <p>Translate aim sensitivity and field-of-view settings cleanly across CODM, Bloodstrike, MW, and Delta Force.</p>
+              <p>Translate aim sensitivity and field-of-view settings cleanly across CODM, Bloodstrike, MW4, and Delta Force.</p>
             </div>
           </div>
         </div>
@@ -1380,7 +1428,13 @@
           <div>
             <span class="section-tag">Archive &amp; Live Tracker</span>
             <h2>All Weapon Nerfs &amp; Buffs</h2>
-            <p class="legend-note"><strong>BUFF</strong> = Improved &middot; <strong>NERF</strong> = Reduced &middot; <strong>ADJUST</strong> = Both Buff &amp; Nerf</p>
+            <p class="legend-note">
+              <span class="legend-item"><strong class="legend-buff">BUFF &#9650;</strong> = Improved</span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="legend-item"><strong class="legend-nerf">NERF &#9660;</strong> = Reduced</span>
+              <span aria-hidden="true">&middot;</span>
+              <span class="legend-item"><strong class="legend-adjust">ADJUST &#8645;</strong> = Both Buff &amp; Nerf</span>
+            </p>
           </div>
           <button type="button" class="btn btn-outline" id="patches-back-home">&larr; Back to Home</button>
         </div>
@@ -1635,13 +1689,57 @@
         name: "Bloodstrike",
         code: "BS",
         entries: [
-          { year: "2026", season: "S4", weapon: "KAG-6", type: "BUFF", summary: "Boosted bullet velocity by 8% and smoothed out horizontal recoil pattern." },
-          { year: "2026", season: "S4", weapon: "MP155", type: "NERF", summary: "Reduced close-range pellet damage slightly and tightened hip-fire spread window." },
-          { year: "2026", season: "S3", weapon: "INP-9", type: "ADJUST", summary: "Increased ADS speed by 5% while slightly reducing limb damage multiplier." },
-          { year: "2026", season: "S2", weapon: "AK47", type: "BUFF", summary: "Improved upper-chest damage from 28 to 30 within first 22 meters." },
-          { year: "2026", season: "S1", weapon: "M4A1", type: "ADJUST", summary: "Reduced initial kick recoil but slowed tactical reload time by 0.15s." },
-          { year: "2025", season: "S4", weapon: "Origin-12", type: "NERF", summary: "Shortened effective range drop-off from 10m to 7.5m." },
-          { year: "2025", season: "S3", weapon: "SCAR", type: "BUFF", summary: "Faster sprint-to-fire transition and steadier sustained fire accuracy." }
+          {
+            year: "2026",
+            season: "S4",
+            weapon: "KAG-6",
+            type: "BUFF",
+            buffText: "Boosted bullet velocity by 8% and smoothed out horizontal recoil pattern."
+          },
+          {
+            year: "2026",
+            season: "S4",
+            weapon: "MP155",
+            type: "NERF",
+            nerfText: "Reduced close-range pellet damage slightly and tightened hip-fire spread window."
+          },
+          {
+            year: "2026",
+            season: "S3",
+            weapon: "INP-9",
+            type: "ADJUST",
+            buffText: "Increased ADS speed by 5%.",
+            nerfText: "Slightly reduced limb damage multiplier."
+          },
+          {
+            year: "2026",
+            season: "S2",
+            weapon: "AK47",
+            type: "BUFF",
+            buffText: "Improved upper-chest damage from 28 to 30 within first 22 meters."
+          },
+          {
+            year: "2026",
+            season: "S1",
+            weapon: "M4A1",
+            type: "ADJUST",
+            buffText: "Reduced initial kick recoil.",
+            nerfText: "Slowed tactical reload time by 0.15s."
+          },
+          {
+            year: "2025",
+            season: "S4",
+            weapon: "Origin-12",
+            type: "NERF",
+            nerfText: "Shortened effective range drop-off from 10m to 7.5m."
+          },
+          {
+            year: "2025",
+            season: "S3",
+            weapon: "SCAR",
+            type: "BUFF",
+            buffText: "Faster sprint-to-fire transition and steadier sustained fire accuracy."
+          }
         ]
       },
       {
@@ -1649,13 +1747,57 @@
         name: "Call of Duty: Mobile",
         code: "CODM",
         entries: [
-          { year: "2026", season: "S4", weapon: "BP50", type: "NERF", summary: "Reduced first damage range slightly and increased vertical recoil on extended mags." },
-          { year: "2026", season: "S4", weapon: "DR-H", type: "ADJUST", summary: "Rebalanced OTM mag multiplier to reward upper-torso precision." },
-          { year: "2026", season: "S3", weapon: "MG42", type: "NERF", summary: "Lowered base mobility and increased ADS movement penalty." },
-          { year: "2026", season: "S2", weapon: "Type 19", type: "BUFF", summary: "Reduced bullet spread taper and improved mid-range consistency." },
-          { year: "2026", season: "S1", weapon: "CX-9", type: "BUFF", summary: "Boosted burst-mode fire interval and decreased reload time." },
-          { year: "2025", season: "S4", weapon: "HVK-30", type: "NERF", summary: "Reduced Large Caliber Ammo headshot multiplier slightly." },
-          { year: "2025", season: "S3", weapon: "Fennec", type: "ADJUST", summary: "Tightened hip-fire cone at close range while lowering long-range damage." }
+          {
+            year: "2026",
+            season: "S4",
+            weapon: "BP50",
+            type: "NERF",
+            nerfText: "Reduced first damage range slightly and increased vertical recoil on extended mags."
+          },
+          {
+            year: "2026",
+            season: "S4",
+            weapon: "DR-H",
+            type: "ADJUST",
+            buffText: "Improved upper-torso precision reward on OTM mag.",
+            nerfText: "Rebalanced OTM mag multiplier across other hit zones."
+          },
+          {
+            year: "2026",
+            season: "S3",
+            weapon: "MG42",
+            type: "NERF",
+            nerfText: "Lowered base mobility and increased ADS movement penalty."
+          },
+          {
+            year: "2026",
+            season: "S2",
+            weapon: "Type 19",
+            type: "BUFF",
+            buffText: "Reduced bullet spread taper and improved mid-range consistency."
+          },
+          {
+            year: "2026",
+            season: "S1",
+            weapon: "CX-9",
+            type: "BUFF",
+            buffText: "Boosted burst-mode fire interval and decreased reload time."
+          },
+          {
+            year: "2025",
+            season: "S4",
+            weapon: "HVK-30",
+            type: "NERF",
+            nerfText: "Reduced Large Caliber Ammo headshot multiplier slightly."
+          },
+          {
+            year: "2025",
+            season: "S3",
+            weapon: "Fennec",
+            type: "ADJUST",
+            buffText: "Tightened hip-fire cone at close range.",
+            nerfText: "Lowered long-range damage."
+          }
         ]
       },
       {
@@ -1663,13 +1805,57 @@
         name: "Call of Duty: Modern Warfare",
         code: "MW",
         entries: [
-          { year: "2026", season: "S4", weapon: "Kastov-762", type: "ADJUST", summary: "Tightened hip-fire spread while slightly increasing sprint-to-fire time." },
-          { year: "2026", season: "S4", weapon: "MCW", type: "NERF", summary: "Increased horizontal bounce during sustained full-auto fire beyond 35m." },
-          { year: "2026", season: "S3", weapon: "Static-HV", type: "NERF", summary: "Reduced near-mid damage range by 12% and lowered headshot bonus." },
-          { year: "2026", season: "S2", weapon: "STG44", type: "BUFF", summary: "Improved bullet velocity and reduced visual gun-kick during ADS." },
-          { year: "2026", season: "S1", weapon: "Rival-9", type: "BUFF", summary: "Faster ADS strafe speed and cleaner iron-sight recovery." },
-          { year: "2025", season: "S4", weapon: "Kar98k", type: "ADJUST", summary: "Increased flinch when hit while maintaining upper-chest one-shot range." },
-          { year: "2025", season: "S3", weapon: "BP50 (MW)", type: "NERF", summary: "Slightly reduced movement speed bonus on aftermarket conversion kits." }
+          {
+            year: "2026",
+            season: "S4",
+            weapon: "Kastov-762",
+            type: "ADJUST",
+            buffText: "Tightened hip-fire spread.",
+            nerfText: "Slightly increased sprint-to-fire time."
+          },
+          {
+            year: "2026",
+            season: "S4",
+            weapon: "MCW",
+            type: "NERF",
+            nerfText: "Increased horizontal bounce during sustained full-auto fire beyond 35m."
+          },
+          {
+            year: "2026",
+            season: "S3",
+            weapon: "Static-HV",
+            type: "NERF",
+            nerfText: "Reduced near-mid damage range by 12% and lowered headshot bonus."
+          },
+          {
+            year: "2026",
+            season: "S2",
+            weapon: "STG44",
+            type: "BUFF",
+            buffText: "Improved bullet velocity and reduced visual gun-kick during ADS."
+          },
+          {
+            year: "2026",
+            season: "S1",
+            weapon: "Rival-9",
+            type: "BUFF",
+            buffText: "Faster ADS strafe speed and cleaner iron-sight recovery."
+          },
+          {
+            year: "2025",
+            season: "S4",
+            weapon: "Kar98k",
+            type: "ADJUST",
+            buffText: "Maintained upper-chest one-shot range.",
+            nerfText: "Increased flinch when hit."
+          },
+          {
+            year: "2025",
+            season: "S3",
+            weapon: "BP50 (MW)",
+            type: "NERF",
+            nerfText: "Slightly reduced movement speed bonus on aftermarket conversion kits."
+          }
         ]
       },
       {
@@ -1677,13 +1863,57 @@
         name: "Delta Force",
         code: "DF",
         entries: [
-          { year: "2026", season: "S4", weapon: "M4A1 Carbine", type: "BUFF", summary: "Improved ADS stability and mid-range limb multiplier for more reliable TTK." },
-          { year: "2026", season: "S4", weapon: "CI-19", type: "ADJUST", summary: "Balanced recoil control on heavy barrel attachments while keeping base fire rate." },
-          { year: "2026", season: "S3", weapon: "SMG-45", type: "BUFF", summary: "Extended first damage drop-off from 18m to 22m." },
-          { year: "2026", season: "S2", weapon: "M250", type: "NERF", summary: "Increased weight penalty and raised initial vertical climb." },
-          { year: "2026", season: "S1", weapon: "AWM", type: "BUFF", summary: "Faster bolt-cycle animation and improved muzzle velocity." },
-          { year: "2025", season: "S4", weapon: "QBZ95-1", type: "ADJUST", summary: "Lowered horizontal drift at the cost of a small ADS speed nerf." },
-          { year: "2025", season: "S3", weapon: "MP5", type: "BUFF", summary: "Improved hip-fire accuracy and faster reload speed." }
+          {
+            year: "2026",
+            season: "S4",
+            weapon: "M4A1 Carbine",
+            type: "BUFF",
+            buffText: "Improved ADS stability and mid-range limb multiplier for more reliable TTK."
+          },
+          {
+            year: "2026",
+            season: "S4",
+            weapon: "CI-19",
+            type: "ADJUST",
+            buffText: "Balanced recoil control on heavy barrel attachments.",
+            nerfText: "Kept base fire rate unchanged under heavier barrel builds."
+          },
+          {
+            year: "2026",
+            season: "S3",
+            weapon: "SMG-45",
+            type: "BUFF",
+            buffText: "Extended first damage drop-off from 18m to 22m."
+          },
+          {
+            year: "2026",
+            season: "S2",
+            weapon: "M250",
+            type: "NERF",
+            nerfText: "Increased weight penalty and raised initial vertical climb."
+          },
+          {
+            year: "2026",
+            season: "S1",
+            weapon: "AWM",
+            type: "BUFF",
+            buffText: "Faster bolt-cycle animation and improved muzzle velocity."
+          },
+          {
+            year: "2025",
+            season: "S4",
+            weapon: "QBZ95-1",
+            type: "ADJUST",
+            buffText: "Lowered horizontal drift.",
+            nerfText: "Small ADS speed reduction."
+          },
+          {
+            year: "2025",
+            season: "S3",
+            weapon: "MP5",
+            type: "BUFF",
+            buffText: "Improved hip-fire accuracy and faster reload speed."
+          }
         ]
       }
     ];
@@ -1701,6 +1931,27 @@
       if (type === "BUFF") return "status-buff";
       if (type === "NERF") return "status-nerf";
       return "status-adjust";
+    }
+
+    function getStatusArrow(type) {
+      if (type === "BUFF") return "&#9650;";
+      if (type === "NERF") return "&#9660;";
+      return "&#8645;";
+    }
+
+    function formatEntrySummary(entry) {
+      const parts = [];
+      if (entry.buffText) {
+        parts.push(`<span class="change-line"><span class="arrow-buff" aria-hidden="true">&#9650;</span><span>${entry.buffText}</span></span>`);
+      }
+      if (entry.nerfText) {
+        parts.push(`<span class="change-line"><span class="arrow-nerf" aria-hidden="true">&#9660;</span><span>${entry.nerfText}</span></span>`);
+      }
+      if (!parts.length && entry.summary) {
+        const fallbackArrow = entry.type === "BUFF" ? "arrow-buff" : entry.type === "NERF" ? "arrow-nerf" : "arrow-adjust";
+        parts.push(`<span class="change-line"><span class="${fallbackArrow}" aria-hidden="true">${getStatusArrow(entry.type)}</span><span>${entry.summary}</span></span>`);
+      }
+      return parts.join('<span class="change-sep">&middot;</span>');
     }
 
     function getUniqueTags(entries) {
@@ -1741,9 +1992,9 @@
               <span class="patch-game">${e.year} &bull; ${e.season}</span>
               <div class="patch-head">
                 <span class="patch-weapon">${e.weapon}</span>
-                <span class="status-badge ${getStatusClass(e.type)}">${e.type}</span>
+                <span class="status-badge ${getStatusClass(e.type)}">${e.type} <span class="status-arrow" aria-hidden="true">${getStatusArrow(e.type)}</span></span>
               </div>
-              <span class="patch-summary">${e.summary}</span>
+              <span class="patch-summary">${formatEntrySummary(e)}</span>
             </div>
           `).join("")
         : `<div class="empty-state">No balance changes recorded for the selected Year and Season.</div>`;
@@ -1807,3 +2058,4 @@
   </script>
 </body>
 </html>
+```
