@@ -109,7 +109,7 @@
     }
 
     /* ================================
-       3. Sticky Navbar & Compact Controls
+       3. Sticky Navbar & 28px Controls
        ================================ */
     .navbar {
       position: sticky;
@@ -190,7 +190,7 @@
       justify-content: center;
       gap: 3px;
       height: 28px;
-      width: 32px;
+      width: 28px;
       background: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: var(--radius-sm);
@@ -466,26 +466,6 @@
     .blog-slide .guide-card {
       width: 100%;
       min-height: 168px;
-    }
-
-    .blog-carousel-viewport:active {
-      cursor: grabbing;
-    }
-
-    .blog-track {
-      display: flex;
-      transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
-      will-change: transform;
-    }
-
-    .blog-track.no-transition {
-      transition: none;
-    }
-
-    .blog-slide {
-      flex: 0 0 100%;
-      width: 100%;
-      padding: 0 9px;
     }
 
     .guide-card {
@@ -960,7 +940,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px 14px;
+      gap: 10px 16px;
       width: 100%;
     }
 
@@ -971,7 +951,7 @@
       font-size: 0.74rem;
       font-weight: 600;
       color: var(--text-muted);
-      flex: 0 1 auto;
+      flex: 0 0 auto;
     }
 
     .control-group > span {
@@ -989,7 +969,7 @@
       font-size: 0.74rem;
       font-weight: 500;
       cursor: pointer;
-      min-width: 104px;
+      min-width: 112px;
       width: auto;
     }
 
@@ -998,16 +978,64 @@
       border-color: var(--accent);
     }
 
+    .tag-slider-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+    }
+
     .tag-strip {
       display: flex;
       flex-wrap: nowrap;
       overflow-x: auto;
+      overflow-y: hidden;
       white-space: nowrap;
-      gap: 5px;
+      gap: 6px;
       padding-bottom: 2px;
       -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
-      scrollbar-color: var(--border) transparent;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tag-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tag-scrollbar-track {
+      width: 100%;
+      height: 3px;
+      background-color: transparent;
+      border: none;
+      outline: none;
+      box-shadow: none;
+      border-radius: 999px;
+      position: relative;
+      overflow: hidden;
+      margin-top: 3px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .tag-slider-wrap.is-scrolling .tag-scrollbar-track {
+      opacity: 1;
+    }
+
+    .tag-scrollbar-thumb {
+      height: 100%;
+      width: 35%;
+      background-color: rgba(148, 163, 184, 0.45);
+      border-radius: 999px;
+      transform: translateX(0%);
+      transition: transform 0.12s ease-out, width 0.12s ease-out;
+      pointer-events: none;
+    }
+
+    [data-theme="light"] .tag-scrollbar-thumb {
+      background-color: rgba(100, 116, 139, 0.35);
     }
 
     .season-tag {
@@ -1417,7 +1445,7 @@
       <!-- Hero Section -->
       <section class="hero">
         <div class="container">
-          <span class="hero-eyebrow">SEASON HUB &bull; MULTI-GAME INTEL</span>
+          <span class="hero-eyebrow">Season Hub Intel</span>
           <h1>Tactical Intel, Map and Weapon Analysis and Guide</h1>
           <p>
             A clean gaming hub for weapon stat comparisons, seasonal balance breakdowns, and practical shooter guides.
@@ -1461,11 +1489,11 @@
                 <article class="guide-card">
                   <div>
                     <div class="guide-meta">
-                      <span class="tag-chip">Game Sense</span>
+                      <span class="tag-chip">Loadouts</span>
                       <span class="guide-date">Dec 2026</span>
                     </div>
-                    <h3>Mastering Game Sense &amp; Map Control</h3>
-                    <p>Read spawn flips, control power positions, and anticipate enemy rotations before gunfights start.</p>
+                    <h3>Recoil Control &amp; Attachments</h3>
+                    <p>Balance ADS movement speed, bullet spread control, and magazine capacity for ranked lobbies.</p>
                   </div>
                   <button type="button" class="card-link js-open-blog">Read Guide &rarr;</button>
                 </article>
@@ -1530,7 +1558,13 @@
           <div class="games-grid">
             <button type="button" class="game-card" id="open-codm-comparator">
               <div class="game-thumb">
-                <img src="call%20of%20duty%20Mobile%20weapon%20comparator%20cover.jpg" alt="Call of Duty: Mobile weapon class comparator cover" loading="lazy" decoding="async" />
+                <img
+                  src="call%20of%20duty%20Mobile%20weapon%20comparator%20cover.jpg"
+                  alt="Call of Duty: Mobile weapon class comparator cover"
+                  loading="lazy"
+                  decoding="async"
+                  onerror="this.src='https://placehold.co/640x240/0f172a/38bdf8?text=CODM+Comparator'"
+                />
                 <div class="game-thumb-overlay" aria-hidden="true"></div>
                 <span class="game-acronym-badge">CODM</span>
               </div>
@@ -1742,7 +1776,7 @@
               <tbody>
                 <tr><td>Container max-width</td><td><code>1120px</code></td><td>Centered with <code>0 20px</code> side padding</td></tr>
                 <tr><td>Navbar height</td><td><code>60px</code></td><td>Sticky top header with blur backdrop</td></tr>
-                <tr><td>Navbar controls</td><td><code>28px</code></td><td>Compact theme toggle &amp; 3-line hamburger button</td></tr>
+                <tr><td>Navbar controls</td><td><code>28px</code></td><td>Compact theme toggle &amp; 28px hamburger button</td></tr>
                 <tr><td>Carousel gap</td><td><code>18px</code></td><td>Horizontal slide padding (<code>0 9px</code> per slide)</td></tr>
                 <tr><td>Hero grid cell</td><td><code>40px &times; 40px</code></td><td>Dark: <code>0.04</code> / Light: <code>0.045</code> opacity</td></tr>
               </tbody>
@@ -1952,6 +1986,11 @@
           let isTransitioning = false;
           let autoTimer = null;
 
+          function getSlideWidth() {
+            const w = viewport.clientWidth || (track.parentElement ? track.parentElement.clientWidth : 0);
+            return w > 0 ? w : 320;
+          }
+
           function getRealIndex(pos) {
             return ((pos - 1) % slideCount + slideCount) % slideCount;
           }
@@ -1959,7 +1998,7 @@
           function setTranslate(index, animate) {
             track.classList.toggle("no-transition", !animate);
             isTransitioning = Boolean(animate);
-            const slideWidth = viewport.clientWidth || track.parentElement.clientWidth || 1;
+            const slideWidth = getSlideWidth();
             track.style.transform = `translate3d(-${index * slideWidth}px, 0, 0)`;
           }
 
@@ -1993,6 +2032,16 @@
             }
           }
 
+          function normalizeWrapIfNeeded() {
+            if (position <= 0) {
+              position = slideCount;
+              setTranslate(position, false);
+            } else if (position >= slideCount + 1) {
+              position = 1;
+              setTranslate(position, false);
+            }
+          }
+
           setTranslate(position, false);
           updateDots();
           startAutoScroll();
@@ -2003,17 +2052,18 @@
 
           track.addEventListener("transitionend", (e) => {
             if (e.target !== track || e.propertyName !== "transform") return;
-            if (position === 0) {
-              position = slideCount;
-              setTranslate(position, false);
-            } else if (position === slideCount + 1) {
-              position = 1;
-              setTranslate(position, false);
-            } else {
-              isTransitioning = false;
-            }
+            normalizeWrapIfNeeded();
+            isTransitioning = false;
             updateDots();
           });
+
+          window.setInterval(() => {
+            if (!isDragging && isTransitioning) {
+              normalizeWrapIfNeeded();
+              isTransitioning = false;
+              updateDots();
+            }
+          }, 550);
 
           dots.forEach((dot) => {
             dot.addEventListener("click", () => {
@@ -2233,6 +2283,13 @@
             `).join("")
           : `<div class="empty-state">No balance changes recorded for the selected filters.</div>`;
 
+        const modeLabels = {
+          ALL: "All Modes",
+          MP: "MP only",
+          BR: "BR only",
+          DMZ: "DMZ only"
+        };
+
         patchContainer.innerHTML = `
           <div class="game-window">
             <div class="window-header theme-codm">
@@ -2258,21 +2315,69 @@
                 <label class="control-group">
                   <span>Mode</span>
                   <select class="tactical-select" id="patch-mode-select" aria-label="Filter by Mode">
-                    ${MODES.map((m) => `<option value="${m}" ${patchFilter.mode === m ? "selected" : ""}>${m === "ALL" ? "All Modes" : `${m} only`}</option>`).join("")}
+                    ${MODES.map((m) => `<option value="${m}" ${patchFilter.mode === m ? "selected" : ""}>${modeLabels[m] || m}</option>`).join("")}
                   </select>
                 </label>
               </div>
-              <div class="tag-strip" aria-label="CODM season tags">
-                <button type="button" class="season-tag ${isAll ? "active" : ""}" data-year="ALL" data-season="ALL">All</button>
-                ${tags.map((t) => {
-                  const active = patchFilter.year === t.year && patchFilter.season === t.season;
-                  return `<button type="button" class="season-tag ${active ? "active" : ""}" data-year="${t.year}" data-season="${t.season}">${t.label}</button>`;
-                }).join("")}
+              <div class="tag-slider-wrap">
+                <div class="tag-strip" id="codm-tag-strip">
+                  <button type="button" class="season-tag ${isAll ? "active" : ""}" data-year="ALL" data-season="ALL">All</button>
+                  ${tags.map((t) => {
+                    const active = patchFilter.year === t.year && patchFilter.season === t.season;
+                    return `<button type="button" class="season-tag ${active ? "active" : ""}" data-year="${t.year}" data-season="${t.season}">${t.label}</button>`;
+                  }).join("")}
+                </div>
+                <div class="tag-scrollbar-track" aria-hidden="true">
+                  <div class="tag-scrollbar-thumb" id="codm-tag-thumb"></div>
+                </div>
               </div>
             </div>
-            <div>${rowsHtml}</div>
+            <div class="patch-list">${rowsHtml}</div>
           </div>
         `;
+
+        const tagSliderWrap = patchContainer.querySelector(".tag-slider-wrap");
+        const tagStrip = document.getElementById("codm-tag-strip");
+        const tagThumb = document.getElementById("codm-tag-thumb");
+        if (tagSliderWrap && tagStrip && tagThumb) {
+          let hideTimer = null;
+
+          const showScrollbarTemporarily = () => {
+            tagSliderWrap.classList.add("is-scrolling");
+            if (hideTimer !== null) {
+              window.clearTimeout(hideTimer);
+            }
+            hideTimer = window.setTimeout(() => {
+              tagSliderWrap.classList.remove("is-scrolling");
+              hideTimer = null;
+            }, 900);
+          };
+
+          const syncThumb = () => {
+            const maxScroll = tagStrip.scrollWidth - tagStrip.clientWidth;
+            if (maxScroll <= 0) {
+              tagThumb.style.width = "100%";
+              tagThumb.style.transform = "translateX(0%)";
+              return;
+            }
+            const ratio = Math.max(0.2, Math.min(1, tagStrip.clientWidth / tagStrip.scrollWidth));
+            const thumbWidthPct = ratio * 100;
+            const travelPct = (tagStrip.scrollLeft / maxScroll) * (100 - thumbWidthPct);
+            tagThumb.style.width = `${thumbWidthPct}%`;
+            tagThumb.style.transform = `translateX(${travelPct / (thumbWidthPct / 100)}%)`;
+          };
+
+          tagStrip.addEventListener("scroll", () => {
+            syncThumb();
+            showScrollbarTemporarily();
+          }, { passive: true });
+          tagStrip.addEventListener("touchstart", showScrollbarTemporarily, { passive: true });
+          tagStrip.addEventListener("touchmove", showScrollbarTemporarily, { passive: true });
+          tagStrip.addEventListener("wheel", showScrollbarTemporarily, { passive: true });
+          tagStrip.addEventListener("pointerdown", showScrollbarTemporarily);
+          window.addEventListener("resize", syncThumb);
+          requestAnimationFrame(syncThumb);
+        }
 
         const yearSel = document.getElementById("patch-year-select");
         const seasonSel = document.getElementById("patch-season-select");
