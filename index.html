@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -172,8 +173,8 @@
       background-color: var(--bg-panel);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 8px;
-      gap: 4px;
+      padding: 4px;
+      gap: 1px;
       list-style: none;
       box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
       z-index: 110;
@@ -183,7 +184,8 @@
 
     .nav-links a {
       display: block;
-      padding: 8px 10px;
+      padding: 5px 10px;
+      line-height: 1.25;
       font-size: 0.85rem;
       font-weight: 500;
       color: var(--text-muted);
@@ -731,7 +733,7 @@
       font-size: 0.78rem;
       font-weight: 700;
       border-radius: var(--radius-sm);
-      border: 1.5px solid #ff4d4f;
+      border: 1px dashed #ff4d4f;
       background-color: rgba(239, 68, 68, 0.16);
       color: #ff6b6d;
       box-shadow: 0 0 0 1px rgba(255, 77, 79, 0.25);
@@ -760,50 +762,6 @@
       gap: 10px;
       margin-top: 16px;
     }
-
-    .comp-stage-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .comp-stage-header h3 {
-      font-size: 0.96rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .comp-stage-divider {
-      height: 1px;
-      background-color: var(--border);
-      margin: 22px 0;
-    }
-
-    .comp-add-btn:disabled {
-      opacity: 0.45;
-      border-style: solid;
-      border-color: var(--border);
-      background-color: var(--bg-surface);
-      color: var(--text-muted);
-      cursor: not-allowed;
-    }
-
-    .comp-remove-weapon-btn {
-      padding: 7px 12px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--nerf-border);
-      background-color: var(--nerf-bg);
-      color: var(--nerf);
-      cursor: pointer;
-    }
-
-    .comp-remove-weapon-btn:disabled { opacity: 0.35; cursor: not-allowed; }
 
     .comp-stage-header {
       display: flex;
@@ -1025,11 +983,6 @@
     .stat-table th { font-size: 0.7rem; text-transform: uppercase; color: var(--text-muted); }
     .stat-table tr:last-child td { border-bottom: none; }
 
-    .val-best { color: var(--buff); font-weight: 800; }
-    .val-worst { color: var(--nerf); font-weight: 800; }
-    .val-mid { color: var(--adjust); font-weight: 700; }
-    .val-neutral { color: var(--text-primary); font-weight: 600; }
-
     /* Weapon-colored stat cells with rank-based colored underlines */
     .stat-val-cell {
       font-weight: 800;
@@ -1088,6 +1041,168 @@
 
     .comp-feedback { font-size: 0.8rem; color: var(--adjust); font-weight: 600; }
 
+    /* Design Assets View */
+    .assets-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .asset-panel {
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .asset-panel h3 {
+      font-size: 0.88rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-primary);
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .swatch-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      text-align: left;
+      width: 100%;
+      color: inherit;
+      transition: border-color 0.15s ease;
+    }
+
+    .swatch-card:hover {
+      border-color: var(--accent);
+    }
+
+    .swatch-chip {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .swatch-info {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      gap: 1px;
+    }
+
+    .swatch-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .swatch-val {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+
+    .asset-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+    }
+
+    .asset-table th,
+    .asset-table td {
+      padding: 7px 10px;
+      border-bottom: 1px solid var(--border-subtle);
+      text-align: left;
+    }
+
+    .asset-table th {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .asset-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .asset-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--accent);
+      font-size: 0.74rem;
+    }
+
+    .asset-preview-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .asset-nav-preview {
+      display: flex;
+      flex-direction: column;
+      width: 190px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 4px;
+      gap: 1px;
+    }
+
+    .asset-nav-preview span {
+      display: block;
+      padding: 5px 10px;
+      line-height: 1.25;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      border-radius: var(--radius-sm);
+    }
+
+    .asset-nav-preview span.is-hover {
+      background-color: var(--bg-panel-hover);
+      color: var(--accent);
+    }
+
+    .asset-feedback-bar {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      background-color: var(--bg-panel);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      padding: 7px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 0.76rem;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .asset-feedback-bar.show {
+      opacity: 1;
+    }
+
     footer {
       background-color: var(--bg-surface);
       border-top: 1px solid var(--border);
@@ -1137,6 +1252,7 @@
         <li><a href="#blog" data-view="blog">Blog</a></li>
         <li><a href="#patches" data-view="patches">Buffs &amp; Nerfs</a></li>
         <li><a href="#comparator" data-view="comparator">Comparator</a></li>
+        <li><a href="#assets" data-view="assets">Design Assets</a></li>
       </ul>
     </div>
   </header>
@@ -1356,7 +1472,149 @@
         </div>
       </div>
     </section>
+
+    <!-- Design Assets View -->
+    <section id="assets-view" class="view-hidden" style="border-bottom: none;">
+      <div class="container">
+        <div class="view-header-bar">
+          <div>
+            <span class="section-tag">System Reference &bull; Tokens</span>
+            <h2>Design Assets</h2>
+            <p class="comp-header-desc">Complete token reference for colors, typography (rem/px), dimensions, radii, and interactive UI components. Tap any swatch or token to copy.</p>
+          </div>
+          <button type="button" class="btn btn-outline" data-view="home">&larr; Back to Home</button>
+        </div>
+
+        <div class="asset-panel">
+          <h3>Dark Mode Color Palette</h3>
+          <div class="assets-grid">
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#0b1120"><span class="swatch-chip" style="background:#0b1120;"></span><span class="swatch-info"><span class="swatch-name">--bg-base</span><span class="swatch-val">#0b1120</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#0f172a"><span class="swatch-chip" style="background:#0f172a;"></span><span class="swatch-info"><span class="swatch-name">--bg-surface</span><span class="swatch-val">#0f172a</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#131c31"><span class="swatch-chip" style="background:#131c31;"></span><span class="swatch-info"><span class="swatch-name">--bg-panel</span><span class="swatch-val">#131c31</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#192540"><span class="swatch-chip" style="background:#192540;"></span><span class="swatch-info"><span class="swatch-name">--bg-panel-hover</span><span class="swatch-val">#192540</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#334155"><span class="swatch-chip" style="background:#334155;"></span><span class="swatch-info"><span class="swatch-name">--border</span><span class="swatch-val">#334155</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#1e293b"><span class="swatch-chip" style="background:#1e293b;"></span><span class="swatch-info"><span class="swatch-name">--border-subtle</span><span class="swatch-val">#1e293b</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#f1f5f9"><span class="swatch-chip" style="background:#f1f5f9;"></span><span class="swatch-info"><span class="swatch-name">--text-primary</span><span class="swatch-val">#f1f5f9</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#94a3b8"><span class="swatch-chip" style="background:#94a3b8;"></span><span class="swatch-info"><span class="swatch-name">--text-muted</span><span class="swatch-val">#94a3b8</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#38bdf8"><span class="swatch-chip" style="background:#38bdf8;"></span><span class="swatch-info"><span class="swatch-name">--accent</span><span class="swatch-val">#38bdf8</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#60a5fa"><span class="swatch-chip" style="background:#60a5fa;"></span><span class="swatch-info"><span class="swatch-name">--accent-hover</span><span class="swatch-val">#60a5fa</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#22c55e"><span class="swatch-chip" style="background:#22c55e;"></span><span class="swatch-info"><span class="swatch-name">--buff</span><span class="swatch-val">#22c55e</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#ef4444"><span class="swatch-chip" style="background:#ef4444;"></span><span class="swatch-info"><span class="swatch-name">--nerf</span><span class="swatch-val">#ef4444</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#f59e0b"><span class="swatch-chip" style="background:#f59e0b;"></span><span class="swatch-info"><span class="swatch-name">--adjust</span><span class="swatch-val">#f59e0b</span></span></button>
+          </div>
+        </div>
+
+        <div class="asset-panel">
+          <h3>Light Mode Color Palette</h3>
+          <div class="assets-grid">
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#f8fafc"><span class="swatch-chip" style="background:#f8fafc;border-color:rgba(15,23,42,0.18);"></span><span class="swatch-info"><span class="swatch-name">--bg-base</span><span class="swatch-val">#f8fafc</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#f1f5f9"><span class="swatch-chip" style="background:#f1f5f9;border-color:rgba(15,23,42,0.18);"></span><span class="swatch-info"><span class="swatch-name">--bg-surface</span><span class="swatch-val">#f1f5f9</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#ffffff"><span class="swatch-chip" style="background:#ffffff;border-color:rgba(15,23,42,0.18);"></span><span class="swatch-info"><span class="swatch-name">--bg-panel</span><span class="swatch-val">#ffffff</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#f8fafc"><span class="swatch-chip" style="background:#f8fafc;border-color:rgba(15,23,42,0.18);"></span><span class="swatch-info"><span class="swatch-name">--bg-panel-hover</span><span class="swatch-val">#f8fafc</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#cbd5e1"><span class="swatch-chip" style="background:#cbd5e1;border-color:rgba(15,23,42,0.18);"></span><span class="swatch-info"><span class="swatch-name">--border</span><span class="swatch-val">#cbd5e1</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#e2e8f0"><span class="swatch-chip" style="background:#e2e8f0;border-color:rgba(15,23,42,0.18);"></span><span class="swatch-info"><span class="swatch-name">--border-subtle</span><span class="swatch-val">#e2e8f0</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#0f172a"><span class="swatch-chip" style="background:#0f172a;"></span><span class="swatch-info"><span class="swatch-name">--text-primary</span><span class="swatch-val">#0f172a</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#475569"><span class="swatch-chip" style="background:#475569;"></span><span class="swatch-info"><span class="swatch-name">--text-muted</span><span class="swatch-val">#475569</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#0284c7"><span class="swatch-chip" style="background:#0284c7;"></span><span class="swatch-info"><span class="swatch-name">--accent</span><span class="swatch-val">#0284c7</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#0369a1"><span class="swatch-chip" style="background:#0369a1;"></span><span class="swatch-info"><span class="swatch-name">--accent-hover</span><span class="swatch-val">#0369a1</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#f2f4f7"><span class="swatch-chip" style="background:#f2f4f7;border-color:rgba(15,23,42,0.18);"></span><span class="swatch-info"><span class="swatch-name">--controls-bg</span><span class="swatch-val">#f2f4f7</span></span></button>
+          </div>
+        </div>
+
+        <div class="asset-panel">
+          <h3>Comparator Slot Colors &amp; Rank Underlines (1.5px, 80% opacity)</h3>
+          <div class="assets-grid">
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#38bdf8"><span class="swatch-chip" style="background:#38bdf8;"></span><span class="swatch-info"><span class="swatch-name">Slot A (--slot-a)</span><span class="swatch-val">#38bdf8</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#f59e0b"><span class="swatch-chip" style="background:#f59e0b;"></span><span class="swatch-info"><span class="swatch-name">Slot B (--slot-b)</span><span class="swatch-val">#f59e0b</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#a855f7"><span class="swatch-chip" style="background:#a855f7;"></span><span class="swatch-info"><span class="swatch-name">Slot C (--slot-c)</span><span class="swatch-val">#a855f7</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="#22c55e"><span class="swatch-chip" style="background:#22c55e;"></span><span class="swatch-info"><span class="swatch-name">Slot D (--slot-d)</span><span class="swatch-val">#22c55e</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="rgba(34, 197, 94, 0.8)"><span class="swatch-chip" style="background:rgba(34, 197, 94, 0.8);"></span><span class="swatch-info"><span class="swatch-name rank-u-1">1st Rank Underline</span><span class="swatch-val">rgba(34,197,94,0.8)</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="rgba(234, 179, 8, 0.8)"><span class="swatch-chip" style="background:rgba(234, 179, 8, 0.8);"></span><span class="swatch-info"><span class="swatch-name rank-u-2">2nd Rank Underline</span><span class="swatch-val">rgba(234,179,8,0.8)</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="rgba(249, 115, 22, 0.8)"><span class="swatch-chip" style="background:rgba(249, 115, 22, 0.8);"></span><span class="swatch-info"><span class="swatch-name rank-u-3">3rd Rank Underline</span><span class="swatch-val">rgba(249,115,22,0.8)</span></span></button>
+            <button type="button" class="swatch-card" data-action="copy-asset" data-copy="rgba(239, 68, 68, 0.8)"><span class="swatch-chip" style="background:rgba(239, 68, 68, 0.8);"></span><span class="swatch-info"><span class="swatch-name rank-u-4">4th Rank Underline</span><span class="swatch-val">rgba(239,68,68,0.8)</span></span></button>
+          </div>
+        </div>
+
+        <div class="asset-panel">
+          <h3>Typography Scale (rem + px at 16px root)</h3>
+          <table class="asset-table">
+            <thead><tr><th>Role</th><th>Size (rem / px)</th><th>Sample</th></tr></thead>
+            <tbody>
+              <tr><td>Hero H1</td><td class="asset-mono">clamp(1.75rem/28px, 3.8vw, 2.5rem/40px)</td><td style="font-size:1.35rem;font-weight:700;">Tactical Intel</td></tr>
+              <tr><td>Section H2</td><td class="asset-mono">1.45rem (23.2px)</td><td style="font-size:1.45rem;font-weight:700;">Stats Overview</td></tr>
+              <tr><td>Card H3</td><td class="asset-mono">1.08rem (17.3px)</td><td style="font-size:1.08rem;font-weight:700;">Call of Duty: Mobile</td></tr>
+              <tr><td>Brand</td><td class="asset-mono">1.05rem (16.8px)</td><td style="font-size:1.05rem;font-weight:800;letter-spacing:0.06em;">TAC ARMORY</td></tr>
+              <tr><td>Body</td><td class="asset-mono">1rem (16px)</td><td style="font-size:1rem;">Clean hub for weapon comparisons.</td></tr>
+              <tr><td>Patch / Sub</td><td class="asset-mono">0.88rem (14px)</td><td style="font-size:0.88rem;color:var(--text-muted);">Reduced first damage range slightly.</td></tr>
+              <tr><td>Button</td><td class="asset-mono">0.86rem (13.8px)</td><td style="font-size:0.86rem;font-weight:600;">Open Comparator</td></tr>
+              <tr><td>Stat Table</td><td class="asset-mono">0.82rem (13.1px)</td><td style="font-size:0.82rem;">Damage &bull; 64</td></tr>
+              <tr><td>Select / Pill</td><td class="asset-mono">0.76rem (12.2px)</td><td style="font-size:0.76rem;font-weight:600;">BP50 - A3D1</td></tr>
+              <tr><td>Tag / Eyebrow</td><td class="asset-mono">0.65rem–0.72rem (10.4px–11.5px)</td><td style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--accent);">STAT ENGINE</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="asset-panel">
+          <h3>Layout, Radii &amp; Control Dimensions (px)</h3>
+          <table class="asset-table">
+            <thead><tr><th>Token / Element</th><th>Value</th></tr></thead>
+            <tbody>
+              <tr><td>--max-w</td><td><button type="button" class="swatch-card" style="width:auto;padding:3px 8px;" data-action="copy-asset" data-copy="1120px"><span class="asset-mono">1120px</span></button></td></tr>
+              <tr><td>--radius-sm</td><td><button type="button" class="swatch-card" style="width:auto;padding:3px 8px;" data-action="copy-asset" data-copy="2px"><span class="asset-mono">2px</span></button></td></tr>
+              <tr><td>--radius-md</td><td><button type="button" class="swatch-card" style="width:auto;padding:3px 8px;" data-action="copy-asset" data-copy="4px"><span class="asset-mono">4px</span></button></td></tr>
+              <tr><td>Navbar height</td><td class="asset-mono">60px</td></tr>
+              <tr><td>Theme / Menu toggle height</td><td class="asset-mono">28px</td></tr>
+              <tr><td>Dropdown height</td><td class="asset-mono">28px–32px</td></tr>
+              <tr><td>Attachment select height</td><td class="asset-mono">30px</td></tr>
+              <tr><td>Save PNG button</td><td class="asset-mono">28x28px</td></tr>
+              <tr><td>Slot minus button</td><td class="asset-mono">24x24px</td></tr>
+              <tr><td>Top + button</td><td class="asset-mono">30x30px</td></tr>
+              <tr><td>Season tag height</td><td class="asset-mono">24px</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="asset-panel">
+          <h3>Live Interactive Component Previews</h3>
+          <div class="asset-preview-row" style="margin-bottom:14px;">
+            <button type="button" class="btn btn-primary">Primary CTA</button>
+            <button type="button" class="btn btn-outline">Outline Button</button>
+            <button type="button" class="comp-add-btn">Add Weapon</button>
+            <button type="button" class="comp-remove-weapon-btn">Remove Weapon</button>
+            <button type="button" class="comp-plus-btn" aria-label="Add">+</button>
+            <button type="button" class="comp-slot-minus-btn" aria-label="Remove">&minus;</button>
+            <button type="button" class="comp-copy-btn" data-action="copy-asset" data-copy="A3D1">Copy Code</button>
+            <button type="button" class="comp-save-btn" title="Save PNG">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+            </button>
+          </div>
+          <div class="asset-preview-row" style="margin-bottom:14px;">
+            <span class="status-badge status-buff">BUFF &#9650;</span>
+            <span class="status-badge status-nerf">NERF &#9660;</span>
+            <span class="status-badge status-adjust">ADJUST &#8645;</span>
+            <select class="tactical-select" aria-label="Sample tactical select">
+              <option>All Seasons</option>
+              <option>Season 11</option>
+              <option>Season 10</option>
+            </select>
+            <select class="att-select is-equipped" style="max-width:220px;" aria-label="Sample attachment select">
+              <option>A3 — Monolithic Suppressor</option>
+              <option>D1 — OWC Laser Tactical</option>
+            </select>
+          </div>
+          <div class="asset-nav-preview" aria-label="Compact dropdown menu preview">
+            <span class="is-hover">Home</span>
+            <span>Blog</span>
+            <span>Buffs &amp; Nerfs</span>
+            <span>Comparator</span>
+            <span>Design Assets</span>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <div id="asset-feedback" class="asset-feedback-bar" role="status" aria-live="polite"></div>
 
   <footer>
     <div class="container footer-inner">
@@ -1374,7 +1632,6 @@
 
       function applyTheme(theme) {
         const isLight = theme === "light";
-        document.documentElement.toggleAttribute("data-theme", isLight);
         if (isLight) {
           document.documentElement.setAttribute("data-theme", "light");
         } else {
@@ -1403,7 +1660,8 @@
         home: document.getElementById("home-view"),
         blog: document.getElementById("blog-view"),
         patches: document.getElementById("patches-view"),
-        comparator: document.getElementById("comparator-view")
+        comparator: document.getElementById("comparator-view"),
+        assets: document.getElementById("assets-view")
       };
 
       function closeMenu() {
@@ -1831,18 +2089,6 @@
         return { base, stats, equipped, bodyDamage, loadoutCode: equipped.length ? equipped.map((e) => e.code).join("") : "BASE" };
       }
 
-      function colorClass(vals, cur, lowerBetter) {
-        if (vals.length <= 1) return "val-neutral";
-        const nums = vals.map(Number);
-        const best = lowerBetter ? Math.min(...nums) : Math.max(...nums);
-        const worst = lowerBetter ? Math.max(...nums) : Math.min(...nums);
-        if (best === worst) return "val-neutral";
-        const n = Number(cur);
-        if (n === best) return "val-best";
-        if (n === worst) return "val-worst";
-        return "val-mid";
-      }
-
       /**
        * Computes dense rank (1st = best, 2nd, 3rd, 4th = worst) for a row of values.
        * Respects lowerBetter (e.g., ADS Time, Sprint-to-Fire).
@@ -1952,10 +2198,6 @@
           ctx.fillStyle = isLight ? "#334155" : "#cbd5e1";
           ctx.font = "700 14px Inter, system-ui, sans-serif";
           ctx.fillText(row.label, 48, y);
-
-          const nums = row.vals.map(Number);
-          const best = cfg.lower(row.key) ? Math.min(...nums) : Math.max(...nums);
-          const worst = cfg.lower(row.key) ? Math.max(...nums) : Math.min(...nums);
 
           row.vals.forEach((v, i) => {
             const n = Number(v);
@@ -2179,6 +2421,16 @@
           const code = actEl.getAttribute("data-code") || "";
           copyText(code);
           setFeedback(`Copied code: ${code}`);
+        } else if (action === "copy-asset") {
+          const val = actEl.getAttribute("data-copy") || "";
+          copyText(val);
+          const toast = document.getElementById("asset-feedback");
+          if (toast) {
+            toast.textContent = `Copied: ${val}`;
+            toast.classList.add("show");
+            clearTimeout(window.__assetToastTimer);
+            window.__assetToastTimer = setTimeout(() => toast.classList.remove("show"), 1600);
+          }
         } else if (action === "save-section") {
           const builds = state.slots.map((slot, idx) => ({ slot, idx, color: SLOT_COLORS[idx % SLOT_COLORS.length], ...computeBuild(slot) }));
           downloadSectionPng(actEl.getAttribute("data-section") || "firepower", builds);
@@ -2207,3 +2459,4 @@
   </script>
 </body>
 </html>
+```
